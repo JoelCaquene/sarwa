@@ -1,0 +1,2005 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}SARWA{% endblock %}
+
+{% block content %}
+
+<!-- =========================================================
+     FUNDO GIF ANIMADO
+     Arquivo:
+     static/images/background.gif
+========================================================= -->
+<div class="gif-background"></div>
+<div class="gif-background-overlay"></div>
+
+
+<!-- =========================================================
+     POP-UP DE BOAS-VINDAS
+     SOMENTE IMAGEM
+
+     Arquivo:
+     static/images/pop.1.png
+========================================================= -->
+<div id="welcomeModal" class="modal-overlay">
+
+    <div class="modal-img-container">
+
+        <button
+            class="close-modal-x"
+            onclick="closeModal()"
+            aria-label="Fechar"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <img
+            src="{% static 'images/pop.1.png' %}"
+            alt="SARWA"
+            class="img-welcome"
+        >
+
+    </div>
+
+</div>
+
+<style>
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 4px;
+        box-sizing: border-box;
+
+        background: rgba(0, 0, 0, 0.72);
+    }
+
+    .modal-img-container {
+        position: relative;
+
+        width: 96vw;
+        max-width: 96vw;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        box-sizing: border-box;
+    }
+
+    .img-welcome {
+        display: block;
+
+        /* LARGURA MANTIDA GRANDE */
+        width: 96vw !important;
+        max-width: 96vw !important;
+
+        /* AUMENTA O COMPRIMENTO */
+        height: 88vh !important;
+        max-height: 88vh !important;
+
+        object-fit: fill;
+        object-position: center;
+
+        border-radius: 10px;
+
+        margin: 0 auto;
+    }
+
+    .close-modal-x {
+        position: absolute;
+        top: -7px;
+        right: -2px;
+
+        z-index: 100000;
+
+        width: 40px;
+        height: 40px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border: none;
+        border-radius: 50%;
+
+        background: #fff;
+        color: #222;
+
+        font-size: 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+
+        cursor: pointer;
+
+        transition: 0.2s ease;
+    }
+
+    .close-modal-x:hover {
+        transform: scale(1.08);
+    }
+
+    @media (max-width: 600px) {
+
+        .modal-overlay {
+            padding: 3px;
+        }
+
+        .modal-img-container {
+            width: 96vw;
+            max-width: 96vw;
+        }
+
+        .img-welcome {
+            width: 96vw !important;
+            max-width: 96vw !important;
+
+            /* MAIS COMPRIDO NO TELEMÓVEL */
+            height: 88vh !important;
+            max-height: 88vh !important;
+
+            object-fit: fill;
+            border-radius: 8px;
+        }
+
+        .close-modal-x {
+            top: -6px;
+            right: -2px;
+
+            width: 38px;
+            height: 38px;
+
+            font-size: 19px;
+        }
+    }
+</style>
+
+<!-- =========================================================
+     SUPORTE FLUTUANTE
+========================================================= -->
+<div class="unified-support-wrapper">
+
+    <div class="support-options" id="supportOptions">
+
+        <a
+            href="{{ whatsapp_link }}"
+            target="_blank"
+            class="submenu-float wa-color"
+            title="WhatsApp"
+            rel="noopener noreferrer"
+        >
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+
+        <a
+            href="https://t.me/fazendado"
+            target="_blank"
+            class="submenu-float tg-color"
+            title="Telegram"
+            rel="noopener noreferrer"
+        >
+            <i class="fa-brands fa-telegram"></i>
+        </a>
+
+    </div>
+
+    <button
+        class="main-support-trigger"
+        onclick="toggleSupportMenu()"
+        id="supportTrigger"
+        aria-label="Suporte"
+    >
+        <i class="fa-solid fa-headset"></i>
+    </button>
+
+</div>
+
+
+<!-- =========================================================
+     BARRA SUPERIOR
+========================================================= -->
+<div class="stats-top-bar">
+
+    <div class="top-bar-brand">
+        <div class="sarwa-logo-text">SARWA</div>
+    </div>
+
+    <div class="top-bar-lang">
+
+        <select
+            id="langSelect"
+            class="lang-picker"
+            onchange="changeLanguage()"
+        >
+            <option value="pt">PT</option>
+            <option value="en">EN</option>
+            <option value="zh">ZH</option>
+        </select>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     CONTEÚDO PRINCIPAL
+========================================================= -->
+<div class="main-scroll-container">
+
+    <!-- =====================================================
+         APENAS SARWA
+    ====================================================== -->
+    <div class="brand-header">
+        <div class="main-sarwa-title">FSRA Nº 180027</div>
+    </div>
+
+
+    <!-- =====================================================
+         VÍDEO DE APRESENTAÇÃO
+         YouTube incorporado diretamente na plataforma
+    ====================================================== -->
+    <div class="app-video-section">
+
+        <div class="video-card-wrapper">
+
+            <div class="youtube-video-container">
+
+                <iframe
+                    src="https://www.youtube.com/embed/H7q7-7JANqw?rel=0&modestbranding=1&playsinline=1"
+                    title="SARWA - Vídeo de apresentação"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen
+                    loading="eager"
+                ></iframe>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         BOTÕES PRINCIPAIS
+    ====================================================== -->
+    <div class="action-grid">
+
+        <!-- Depósito -->
+        <a
+            href="{% url 'deposito' %}"
+            class="card-link"
+        >
+            <div class="icon-box i-blue">
+                <i class="fa-solid fa-wallet"></i>
+            </div>
+
+            <span data-i18n="deposito">
+                Depósito
+            </span>
+        </a>
+
+
+        <!-- Renda -->
+        <a
+            href="{% url 'renda' %}"
+            class="card-link"
+        >
+            <div class="icon-box i-green">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+
+            <span data-i18n="nav2">
+                Renda
+            </span>
+        </a>
+
+
+        <!-- Tarefa -->
+        <a
+            href="{% url 'tarefa' %}"
+            class="card-link"
+        >
+            <div class="icon-box i-purple">
+                <i class="fa-solid fa-list-check"></i>
+            </div>
+
+            <span data-i18n="avaliar">
+                Tarefa
+            </span>
+        </a>
+
+
+        <!-- Empresa -->
+        <a
+            href="{% url 'sobre' %}"
+            class="card-link"
+        >
+            <div class="icon-box i-orange">
+                <i class="fa-solid fa-building"></i>
+            </div>
+
+            <span data-i18n="empresa">
+                Empresa
+            </span>
+        </a>
+
+
+        <!-- Menu -->
+        <a
+            href="{% url 'menu' %}"
+            class="card-link"
+        >
+            <div class="icon-box i-home">
+                <i class="fa-solid fa-house"></i>
+            </div>
+
+            <span data-i18n="nav_home">
+                Menu
+            </span>
+        </a>
+
+
+        <!-- Agente -->
+        <a
+            href="{% url 'nivel' %}"
+            class="card-link"
+        >
+            <div class="icon-box i-cyan">
+                <i class="fa-solid fa-user-tie"></i>
+            </div>
+
+            <span data-i18n="nav1">
+                Agente
+            </span>
+        </a>
+
+
+        <!-- Afiliados -->
+        <a
+            href="{% url 'equipa' %}"
+            class="card-link"
+        >
+            <div class="icon-box i-pink">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <span data-i18n="nav3">
+                Afiliados
+            </span>
+        </a>
+
+
+        <!-- Conta -->
+        <a
+            href="{% url 'perfil' %}"
+            class="card-link"
+        >
+            <div class="icon-box i-yellow">
+                <i class="fa-solid fa-circle-user"></i>
+            </div>
+
+            <span data-i18n="nav4">
+                Conta
+            </span>
+        </a>
+
+    </div>
+
+
+    <!-- =====================================================
+         TUTORIAIS
+         Somente 2 cards
+    ====================================================== -->
+    <div class="faq-section">
+
+        <h3 class="section-title">
+            <i class="fa-solid fa-circle-play"></i>
+
+            <span data-i18n="tutorial_title">
+                Tutoriais
+            </span>
+        </h3>
+
+
+        <div class="tutorial-grid">
+
+
+            <!-- =================================================
+                 TUTORIAL DE TAREFA
+            ================================================== -->
+            <div class="tutorial-card">
+
+                <div class="tutorial-card-header">
+
+                    <div class="tutorial-icon tutorial-purple">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+
+                    <div class="tutorial-title-area">
+
+                        <strong data-i18n="tutorial_task">
+                            Tutoria de tarefa
+                        </strong>
+
+                        <small data-i18n="video_tutorial">
+                            Vídeo tutorial
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="tutorial-video-wrapper">
+
+                    <video
+                        class="faq-video"
+                        controls
+                        playsinline
+                        preload="metadata"
+                    >
+                        <source
+                            src="{% static 'videos/comorealizartarefa.mp4' %}"
+                            type="video/mp4"
+                        >
+
+                        Seu navegador não suporta vídeo HTML5.
+                    </video>
+
+                </div>
+
+
+                <div class="video-actions">
+
+                    <a
+                        href="{% static 'videos/comorealizartarefa.mp4' %}"
+                        download
+                        class="btn-download-video"
+                    >
+                        <i class="fa-solid fa-download"></i>
+
+                        <span data-i18n="baixar">
+                            Baixar Vídeo
+                        </span>
+                    </a>
+
+                    <button
+                        type="button"
+                        class="btn-fullscreen-video"
+                        onclick="openFullscreen(this)"
+                    >
+                        <i class="fa-solid fa-expand"></i>
+
+                        <span data-i18n="ampliar">
+                            Ampliar
+                        </span>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 TUTORIAL DE DEPÓSITO
+            ================================================== -->
+            <div class="tutorial-card">
+
+                <div class="tutorial-card-header">
+
+                    <div class="tutorial-icon tutorial-orange">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+
+                    <div class="tutorial-title-area">
+
+                        <strong data-i18n="tutorial_deposit">
+                            Tutoria de depósito
+                        </strong>
+
+                        <small data-i18n="video_tutorial">
+                            Vídeo tutorial
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="tutorial-video-wrapper">
+
+                    <video
+                        class="faq-video"
+                        controls
+                        playsinline
+                        preload="metadata"
+                    >
+                        <source
+                            src="{% static 'videos/deposito.mp4' %}"
+                            type="video/mp4"
+                        >
+
+                        Seu navegador não suporta vídeo HTML5.
+                    </video>
+
+                </div>
+
+
+                <div class="video-actions">
+
+                    <a
+                        href="{% static 'videos/deposito.mp4' %}"
+                        download
+                        class="btn-download-video"
+                    >
+                        <i class="fa-solid fa-download"></i>
+
+                        <span data-i18n="baixar">
+                            Baixar Vídeo
+                        </span>
+                    </a>
+
+                    <button
+                        type="button"
+                        class="btn-fullscreen-video"
+                        onclick="openFullscreen(this)"
+                    >
+                        <i class="fa-solid fa-expand"></i>
+
+                        <span data-i18n="ampliar">
+                            Ampliar
+                        </span>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Espaço inferior -->
+    <div style="height: 90px;"></div>
+
+</div>
+
+
+<!-- =========================================================
+     CSS
+========================================================= -->
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+
+/* =========================================================
+   VARIÁVEIS
+========================================================= */
+
+:root {
+
+    --primary: #1cbd6f;
+    --primary-dark: #0f9f59;
+
+    --bg-light: #f4f7f9;
+
+    --card-bg: rgba(255, 255, 255, 0.96);
+
+    --text-main: #ffffff;
+
+    --text-dark: #222222;
+
+    --text-muted: #d7dce2;
+
+    --border-color: rgba(255,255,255,0.22);
+
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+
+body {
+
+    font-family: 'Poppins', sans-serif;
+
+    overflow-x: hidden;
+
+    color: #ffffff;
+
+    background:
+        #091629;
+
+}
+
+
+/* =========================================================
+   GIF DE FUNDO
+   IMPORTANTE:
+   O GIF fica em uma camada própria.
+   Não usamos z-index negativo.
+========================================================= */
+
+.gif-background {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    background-image: url("{% static 'images/background.gif' %}");
+
+    background-repeat: no-repeat;
+
+    background-position: center center;
+
+    background-size: cover;
+
+    z-index: 0;
+
+    pointer-events: none;
+
+    animation: backgroundFadeIn 0.8s ease-out;
+
+}
+
+
+/* Camada transparente para melhorar a leitura */
+
+.gif-background-overlay {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(5, 18, 36, 0.42),
+            rgba(5, 18, 36, 0.55)
+        );
+
+    z-index: 1;
+
+    pointer-events: none;
+
+}
+
+
+@keyframes backgroundFadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================================================
+   TODO O CONTEÚDO FICA ACIMA DO GIF
+========================================================= */
+
+.stats-top-bar,
+.main-scroll-container,
+.unified-support-wrapper,
+.modal-overlay {
+
+    position: fixed;
+
+}
+
+
+.stats-top-bar {
+    z-index: 1000;
+}
+
+
+.main-scroll-container {
+    z-index: 10;
+}
+
+
+.unified-support-wrapper {
+    z-index: 2000;
+}
+
+
+/* =========================================================
+   BARRA SUPERIOR
+========================================================= */
+
+.stats-top-bar {
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 60px;
+
+    background: rgba(7, 18, 34, 0.90);
+
+    backdrop-filter: blur(12px);
+
+    -webkit-backdrop-filter: blur(12px);
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+
+    padding: 0 16px;
+
+}
+
+
+.top-bar-brand {
+
+    display: flex;
+
+    align-items: center;
+
+}
+
+
+.sarwa-logo-text {
+
+    color: #12bd6a;
+
+    font-size: 24px;
+
+    line-height: 1;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 2px 12px rgba(18,189,106,0.30);
+
+}
+
+
+/* =========================================================
+   SELETOR DE IDIOMA
+========================================================= */
+
+.lang-picker {
+
+    background: rgba(255,255,255,0.96);
+
+    color: #222222;
+
+    border: 1px solid #d5dde5;
+
+    border-radius: 20px;
+
+    padding: 5px 12px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    outline: none;
+
+}
+
+
+/* =========================================================
+   ÁREA PRINCIPAL
+========================================================= */
+
+.main-scroll-container {
+
+    position: fixed;
+
+    top: 60px;
+
+    left: 0;
+
+    width: 100%;
+
+    height: calc(100vh - 60px);
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    padding-bottom: 20px;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        rgba(255,255,255,0.55)
+        rgba(0,0,0,0.12);
+
+}
+
+
+/* Chrome / Edge / Safari */
+
+.main-scroll-container::-webkit-scrollbar {
+
+    width: 6px;
+
+}
+
+
+.main-scroll-container::-webkit-scrollbar-track {
+
+    background: rgba(0,0,0,0.10);
+
+}
+
+
+.main-scroll-container::-webkit-scrollbar-thumb {
+
+    background: rgba(255,255,255,0.60);
+
+    border-radius: 20px;
+
+}
+
+
+/* =========================================================
+   TÍTULO
+   APENAS SARWA
+========================================================= */
+
+.brand-header {
+
+    text-align: center;
+
+    padding: 20px 0 12px 0;
+
+}
+
+
+.main-sarwa-title {
+
+    color: #ffffff;
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+    text-shadow:
+        0 2px 8px rgba(0,0,0,0.55);
+
+}
+
+
+/* =========================================================
+   VÍDEO YOUTUBE
+========================================================= */
+
+.app-video-section {
+
+    padding: 5px 13px 10px 13px;
+
+}
+
+
+.video-card-wrapper {
+
+    width: 100%;
+
+    background: #111111;
+
+    border-radius: 17px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(255,255,255,0.65);
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,0.28);
+
+}
+
+
+.youtube-video-container {
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    background: #000000;
+
+}
+
+
+.youtube-video-container iframe {
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    border: 0;
+
+    display: block;
+
+}
+
+
+/* =========================================================
+   BOTÕES
+========================================================= */
+
+.action-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 10px;
+
+    padding: 10px 12px 15px 12px;
+
+}
+
+
+.card-link {
+
+    text-decoration: none;
+
+    color: #ffffff;
+
+    text-align: center;
+
+    min-width: 0;
+
+}
+
+
+/* =========================================================
+   ÍCONES DOS BOTÕES
+========================================================= */
+
+.icon-box {
+
+    width: 52px;
+
+    height: 52px;
+
+    margin: 0 auto 6px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 20px;
+
+    background: rgba(255,255,255,0.95);
+
+    border: 1px solid rgba(255,255,255,0.85);
+
+    box-shadow:
+        0 4px 12px rgba(0,0,0,0.22);
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+
+}
+
+
+.card-link:active .icon-box {
+
+    transform: scale(0.90);
+
+}
+
+
+/* Cores dos ícones */
+
+.i-blue {
+    color: #287be8;
+}
+
+
+.i-green {
+    color: #16b86a;
+}
+
+
+.i-purple {
+    color: #9b51e0;
+}
+
+
+.i-orange {
+    color: #f2994a;
+}
+
+
+.i-home {
+    color: #11a87a;
+}
+
+
+.i-cyan {
+    color: #08a8c7;
+}
+
+
+.i-pink {
+    color: #e9438d;
+}
+
+
+.i-yellow {
+    color: #e3a500;
+}
+
+
+/* =========================================================
+   TEXTO DOS BOTÕES
+   BRANCO FORTE
+========================================================= */
+
+.card-link span {
+
+    display: block;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    color: #ffffff;
+
+    line-height: 1.2;
+
+    text-shadow:
+        0 2px 4px rgba(0,0,0,0.80);
+
+    white-space: nowrap;
+
+}
+
+
+/* =========================================================
+   TUTORIAIS
+========================================================= */
+
+.faq-section {
+
+    padding: 8px 13px 15px 13px;
+
+}
+
+
+.section-title {
+
+    font-size: 15px;
+
+    font-weight: 800;
+
+    margin: 0 0 12px 2px;
+
+    color: #ffffff;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    text-shadow:
+        0 2px 5px rgba(0,0,0,0.70);
+
+}
+
+
+.section-title i {
+
+    color: #1cbd6f;
+
+}
+
+
+/* =========================================================
+   GRID DOS 2 TUTORIAIS
+========================================================= */
+
+.tutorial-grid {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+
+/* =========================================================
+   CARD DO TUTORIAL
+========================================================= */
+
+.tutorial-card {
+
+    background: rgba(255,255,255,0.97);
+
+    border-radius: 17px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(255,255,255,0.85);
+
+    box-shadow:
+        0 7px 22px rgba(0,0,0,0.20);
+
+}
+
+
+.tutorial-card-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 13px;
+
+}
+
+
+.tutorial-icon {
+
+    width: 42px;
+
+    height: 42px;
+
+    border-radius: 50%;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 17px;
+
+}
+
+
+.tutorial-purple {
+
+    color: #9b51e0;
+
+    background: rgba(155,81,224,0.13);
+
+}
+
+
+.tutorial-orange {
+
+    color: #f2994a;
+
+    background: rgba(242,153,74,0.14);
+
+}
+
+
+.tutorial-title-area {
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+}
+
+
+.tutorial-title-area strong {
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    color: #202020;
+
+    line-height: 1.3;
+
+}
+
+
+.tutorial-title-area small {
+
+    font-size: 10px;
+
+    color: #8c969f;
+
+    margin-top: 2px;
+
+}
+
+
+/* =========================================================
+   VÍDEOS DOS TUTORIAIS
+========================================================= */
+
+.tutorial-video-wrapper {
+
+    width: 100%;
+
+    background: #050505;
+
+}
+
+
+.faq-video {
+
+    width: 100%;
+
+    height: auto;
+
+    max-height: 300px;
+
+    display: block;
+
+    background: #000000;
+
+    object-fit: contain;
+
+}
+
+
+/* =========================================================
+   AÇÕES DO VÍDEO
+========================================================= */
+
+.video-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 12px;
+
+}
+
+
+.btn-download-video,
+.btn-fullscreen-video {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    border: none;
+
+    border-radius: 25px;
+
+    padding: 9px 14px;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+}
+
+
+.btn-download-video {
+
+    background: #1cbd6f;
+
+    color: #ffffff;
+
+    box-shadow:
+        0 4px 10px rgba(28,189,111,0.25);
+
+}
+
+
+.btn-fullscreen-video {
+
+    background: #eef2f5;
+
+    color: #263238;
+
+}
+
+
+.btn-download-video:active,
+.btn-fullscreen-video:active {
+
+    transform: scale(0.95);
+
+}
+
+
+/* =========================================================
+   SUPORTE FLUTUANTE
+========================================================= */
+
+.unified-support-wrapper {
+
+    position: fixed;
+
+    right: 16px;
+
+    bottom: 18px;
+
+    z-index: 2000;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 9px;
+
+}
+
+
+.main-support-trigger {
+
+    width: 49px;
+
+    height: 49px;
+
+    border-radius: 50%;
+
+    background: #1cbd6f;
+
+    border: none;
+
+    color: #ffffff;
+
+    font-size: 21px;
+
+    box-shadow:
+        0 5px 18px rgba(28,189,111,0.42);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    cursor: pointer;
+
+}
+
+
+.support-options {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    max-height: 0;
+
+    opacity: 0;
+
+    overflow: hidden;
+
+    transition: 0.3s ease;
+
+}
+
+
+.support-options.show {
+
+    max-height: 120px;
+
+    opacity: 1;
+
+}
+
+
+.submenu-float {
+
+    width: 40px;
+
+    height: 40px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #ffffff;
+
+    font-size: 18px;
+
+    text-decoration: none;
+
+    box-shadow:
+        0 3px 10px rgba(0,0,0,0.25);
+
+}
+
+
+.wa-color {
+    background: #25D366;
+}
+
+
+.tg-color {
+    background: #0088CC;
+}
+
+
+/* =========================================================
+   POP-UP
+========================================================= */
+
+.modal-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0,0,0,0.72);
+
+    z-index: 9999;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    backdrop-filter: blur(4px);
+
+    -webkit-backdrop-filter: blur(4px);
+
+}
+
+
+.modal-img-container {
+
+    width: 88%;
+
+    max-width: 380px;
+
+    position: relative;
+
+    animation: popupScale 0.3s ease;
+
+}
+
+
+.img-welcome {
+
+    width: 100%;
+
+    height: auto;
+
+    display: block;
+
+    border-radius: 17px;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.45);
+
+}
+
+
+.close-modal-x {
+
+    position: absolute;
+
+    top: -12px;
+
+    right: -12px;
+
+    width: 31px;
+
+    height: 31px;
+
+    background: #ffffff;
+
+    color: #222222;
+
+    border-radius: 50%;
+
+    border: 1px solid #d8dfe5;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    z-index: 10;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-shadow:
+        0 4px 12px rgba(0,0,0,0.25);
+
+}
+
+
+@keyframes popupScale {
+
+    from {
+
+        transform: scale(0.88);
+
+        opacity: 0;
+
+    }
+
+    to {
+
+        transform: scale(1);
+
+        opacity: 1;
+
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+
+@media (max-width: 360px) {
+
+    .action-grid {
+
+        gap: 7px;
+
+        padding-left: 8px;
+
+        padding-right: 8px;
+
+    }
+
+
+    .icon-box {
+
+        width: 48px;
+
+        height: 48px;
+
+        font-size: 18px;
+
+    }
+
+
+    .card-link span {
+
+        font-size: 10px;
+
+    }
+
+
+    .video-actions {
+
+        flex-direction: row;
+
+    }
+
+
+    .btn-download-video,
+    .btn-fullscreen-video {
+
+        padding: 8px 10px;
+
+        font-size: 10px;
+
+    }
+
+}
+
+
+@media (min-width: 600px) {
+
+    .main-scroll-container {
+
+        max-width: 600px;
+
+        left: 50%;
+
+        transform: translateX(-50%);
+
+    }
+
+
+    .stats-top-bar {
+
+        max-width: 600px;
+
+        left: 50%;
+
+        transform: translateX(-50%);
+
+    }
+
+}
+
+
+</style>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+<script>
+
+/* =========================================================
+   TRADUÇÕES
+========================================================= */
+
+const translations = {
+
+    pt: {
+
+        deposito: 'Depósito',
+
+        nav2: 'Renda',
+
+        avaliar: 'Tarefa',
+
+        empresa: 'Empresa',
+
+        nav_home: 'Menu',
+
+        nav1: 'Agente',
+
+        nav3: 'Afiliados',
+
+        nav4: 'Conta',
+
+        tutorial_title: 'Tutoriais',
+
+        tutorial_task: 'Tutoria de tarefa',
+
+        tutorial_deposit: 'Tutoria de depósito',
+
+        video_tutorial: 'Vídeo tutorial',
+
+        baixar: 'Baixar Vídeo',
+
+        ampliar: 'Ampliar'
+
+    },
+
+
+    en: {
+
+        deposito: 'Deposit',
+
+        nav2: 'Income',
+
+        avaliar: 'Task',
+
+        empresa: 'Company',
+
+        nav_home: 'Menu',
+
+        nav1: 'Agent',
+
+        nav3: 'Affiliates',
+
+        nav4: 'Account',
+
+        tutorial_title: 'Tutorials',
+
+        tutorial_task: 'Task Tutorial',
+
+        tutorial_deposit: 'Deposit Tutorial',
+
+        video_tutorial: 'Tutorial video',
+
+        baixar: 'Download Video',
+
+        ampliar: 'Fullscreen'
+
+    },
+
+
+    zh: {
+
+        deposito: '充值',
+
+        nav2: '收益',
+
+        avaliar: '任务',
+
+        empresa: '公司',
+
+        nav_home: '菜单',
+
+        nav1: '代理',
+
+        nav3: '联盟',
+
+        nav4: '账户',
+
+        tutorial_title: '教程',
+
+        tutorial_task: '任务教程',
+
+        tutorial_deposit: '充值教程',
+
+        video_tutorial: '教程视频',
+
+        baixar: '下载视频',
+
+        ampliar: '全屏'
+
+    }
+
+};
+
+
+/* =========================================================
+   MUDAR IDIOMA
+========================================================= */
+
+function changeLanguage() {
+
+    const lang =
+        document.getElementById('langSelect').value;
+
+    document
+        .querySelectorAll('[data-i18n]')
+        .forEach(function(element) {
+
+            const key =
+                element.getAttribute('data-i18n');
+
+            if (
+                translations[lang] &&
+                translations[lang][key]
+            ) {
+
+                element.textContent =
+                    translations[lang][key];
+
+            }
+
+        });
+
+}
+
+
+/* =========================================================
+   POP-UP
+========================================================= */
+
+function closeModal() {
+
+    const modal =
+        document.getElementById('welcomeModal');
+
+    if (modal) {
+
+        modal.style.display = 'none';
+
+    }
+
+}
+
+
+/* =========================================================
+   SUPORTE
+========================================================= */
+
+function toggleSupportMenu() {
+
+    const options =
+        document.getElementById('supportOptions');
+
+    const trigger =
+        document.getElementById('supportTrigger');
+
+    if (!options || !trigger) return;
+
+    options.classList.toggle('show');
+
+    if (options.classList.contains('show')) {
+
+        trigger.innerHTML =
+            '<i class="fa-solid fa-xmark"></i>';
+
+    } else {
+
+        trigger.innerHTML =
+            '<i class="fa-solid fa-headset"></i>';
+
+    }
+
+}
+
+
+/* =========================================================
+   TELA CHEIA DOS VÍDEOS
+========================================================= */
+
+function openFullscreen(button) {
+
+    const card =
+        button.closest('.tutorial-card');
+
+    if (!card) return;
+
+    const video =
+        card.querySelector('video');
+
+    if (!video) return;
+
+
+    if (video.requestFullscreen) {
+
+        video.requestFullscreen();
+
+    } else if (video.webkitRequestFullscreen) {
+
+        video.webkitRequestFullscreen();
+
+    } else if (video.msRequestFullscreen) {
+
+        video.msRequestFullscreen();
+
+    }
+
+}
+
+
+/* =========================================================
+   PREVENIR ERROS VISUAIS DO GIF
+========================================================= */
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    changeLanguage();
+
+
+    /*
+     * Verifica se o GIF existe.
+     * Se carregar normalmente, permanece como fundo.
+     */
+
+    const gif =
+        new Image();
+
+    gif.src =
+        "{% static 'images/background.gif' %}";
+
+
+    /*
+     * Se o GIF estiver carregando,
+     * mantém a página com fundo escuro.
+     */
+
+    gif.onload = function() {
+
+        document
+            .documentElement
+            .classList
+            .add('gif-loaded');
+
+    };
+
+
+    /*
+     * Pop-up abre automaticamente.
+     */
+
+    const modal =
+        document.getElementById('welcomeModal');
+
+    if (modal) {
+
+        modal.style.display = 'flex';
+
+    }
+
+});
+
+
+/* =========================================================
+   FECHAR POP-UP CLICANDO FORA
+========================================================= */
+
+document.addEventListener('click', function(event) {
+
+    const modal =
+        document.getElementById('welcomeModal');
+
+    const container =
+        document.querySelector('.modal-img-container');
+
+    if (
+        modal &&
+        modal.style.display !== 'none' &&
+        event.target === modal &&
+        !container.contains(event.target)
+    ) {
+
+        closeModal();
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

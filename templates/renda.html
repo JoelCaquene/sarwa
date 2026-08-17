@@ -1,0 +1,145 @@
+```html
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Detalhes de Rendimento | sarwa GLOBAL{% endblock %}
+
+{% block content %}
+<style>
+    body { 
+        background: #ffffff !important; /* Fundo branco */
+        margin: 0; 
+        padding: 0;
+        overflow-x: hidden; /* Remove rolagem horizontal e evita o balanço da tela */
+    }
+
+    .finance-wrapper {
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: #ffffff; /* Fundo branco */
+        box-sizing: border-box;
+        overflow-x: hidden;
+    }
+
+    /* CABEÇALHO */
+    .finance-header { 
+        width: 100%;
+        max-width: 500px;
+        padding: 20px;
+        display: flex; 
+        flex-direction: column;
+        align-items: flex-start; 
+        justify-content: flex-start;
+        box-sizing: border-box;
+    }
+
+    /* TÍTULO */
+    .finance-title {
+        width: 100%;
+        margin: 0;
+        padding: 10px 0 15px 0;
+        text-align: center;
+        font-size: 24px;
+        font-weight: 700;
+        color: #020b1e;
+        line-height: 1.2;
+        letter-spacing: 0.3px;
+        box-sizing: border-box;
+    }
+
+    /* SETA DE VOLTAR */
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none; 
+        color: #020b1e;
+        width: 40px;
+        height: 40px;
+        transition: transform 0.2s, color 0.2s;
+    }
+
+    .back-btn svg {
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .back-btn:active { 
+        transform: scale(0.9); 
+        color: #007AFF;
+    }
+
+    /* GRADE DE IMAGENS COMPACTA E MISTA */
+    .images-container {
+        width: 100%;
+        max-width: 500px; /* Mantém o padrão estrito de ecrãs mobile */
+        display: flex;
+        flex-direction: column;
+        gap: 0; /* Cola as imagens uma na outra eliminando separações */
+        padding: 0 10px 40px 10px; /* Espaçamento sutil apenas nas laterais e fundo */
+        box-sizing: border-box;
+    }
+
+    /* CONTROLE EXCLUSIVO DE QUALIDADE DAS IMAGENS */
+    .mixed-image {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: contain; /* Não recorta, não oculta e abre a imagem por completo */
+        image-rendering: -webkit-optimize-contrast; /* Otimiza a nitidez em ecrãs Mobile */
+        margin: 0;
+        padding: 0;
+    }
+</style>
+
+<div class="finance-wrapper">
+
+    <header class="finance-header">
+
+        <a href="{% url 'menu' %}" class="back-btn">
+            <svg viewBox="0 0 24 24">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+        </a>
+
+        <h1 class="finance-title">
+            DETALHES DE RENDIMENTO
+        </h1>
+
+    </header>
+
+    <div class="images-container">
+
+        <img 
+            src="{% static 'images/finance_1.png' %}" 
+            alt="Detalhes de rendimento 1" 
+            class="mixed-image"
+        >
+
+        <img 
+            src="{% static 'images/finance_2.png' %}" 
+            alt="Detalhes de rendimento 2" 
+            class="mixed-image"
+        >
+
+        <img 
+            src="{% static 'images/finance_3.png' %}" 
+            alt="Detalhes de rendimento 3" 
+            class="mixed-image"
+        >
+
+    </div>
+
+</div>
+{% endblock %}
+```
+

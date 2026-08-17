@@ -1,0 +1,1048 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Meu Time | sarwa{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --primary-green: #1cbd6f;
+        --green-dark: #109b5b;
+        --blue-baby: #eaf7ff;
+        --blue-light: #f4fbff;
+        --blue-border: #d8edf8;
+        --text-dark: #17232d;
+        --text-muted: #8294a3;
+        --white: #ffffff;
+    }
+
+    * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+    }
+
+    body {
+        background:
+            radial-gradient(circle at 10% 5%, rgba(255,255,255,.95) 0, rgba(255,255,255,0) 28%),
+            radial-gradient(circle at 90% 20%, rgba(135,211,255,.25) 0, rgba(135,211,255,0) 30%),
+            radial-gradient(circle at 20% 85%, rgba(255,255,255,.8) 0, rgba(255,255,255,0) 30%),
+            linear-gradient(145deg, #e8f7ff 0%, #dff3ff 48%, #edfaff 100%) !important;
+
+        color: var(--text-dark);
+        font-family: 'Poppins', sans-serif;
+        padding-bottom: 60px;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.30);
+        filter: blur(25px);
+        top: 80px;
+        left: -100px;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    body::after {
+        content: "";
+        position: fixed;
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        background: rgba(113,205,255,.12);
+        filter: blur(35px);
+        bottom: 30px;
+        right: -120px;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+        padding-bottom: 25px;
+    }
+
+    /* =========================
+       NAVBAR
+    ========================= */
+
+    .top-navbar {
+        height: 58px;
+        display: flex;
+        align-items: center;
+        padding: 0 15px;
+        background: rgba(255,255,255,.72);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(255,255,255,.8);
+        box-shadow: 0 5px 20px rgba(68,143,180,.06);
+    }
+
+    .top-navbar a {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        color: #17232d;
+        font-size: 13px;
+        text-decoration: none;
+        box-shadow: 0 4px 12px rgba(55,130,170,.12);
+    }
+
+    .top-navbar h1 {
+        flex: 1;
+        text-align: center;
+        font-size: 15px;
+        font-weight: 700;
+        margin: 0;
+        padding-right: 34px;
+        color: #17232d;
+    }
+
+    /* =========================
+       GREEN SUMMARY
+    ========================= */
+
+    .summary-banner {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(
+            135deg,
+            #2dd77e 0%,
+            #1cbd6f 55%,
+            #0e9e59 100%
+        );
+
+        margin: 15px 15px 14px;
+        border-radius: 25px;
+        padding: 16px;
+        color: #ffffff;
+
+        box-shadow:
+            0 12px 30px rgba(28,189,111,.20),
+            inset 0 1px 0 rgba(255,255,255,.25);
+    }
+
+    .summary-banner::before {
+        content: "";
+        position: absolute;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.09);
+        right: -65px;
+        top: -70px;
+    }
+
+    .summary-banner::after {
+        content: "";
+        position: absolute;
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.07);
+        left: -45px;
+        bottom: -45px;
+    }
+
+    .banner-grid {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .banner-item {
+        min-width: 0;
+        padding: 10px;
+        border-radius: 17px;
+        background: rgba(255,255,255,.13);
+        border: 1px solid rgba(255,255,255,.13);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
+
+    .banner-item-icon {
+        width: 27px;
+        height: 27px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        margin-bottom: 6px;
+    }
+
+    .banner-item-label {
+        font-size: 8px;
+        opacity: .82;
+        font-weight: 500;
+        display: block;
+        margin-bottom: 4px;
+        line-height: 1.3;
+    }
+
+    .banner-item-value {
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* =========================
+       LINK CARD
+    ========================= */
+
+    .floating-invite-strip {
+        margin: 0 15px 18px;
+        background: rgba(255,255,255,.78);
+        border: 1px solid rgba(255,255,255,.9);
+        border-radius: 20px;
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        box-shadow: 0 8px 22px rgba(58,130,164,.08);
+        backdrop-filter: blur(10px);
+    }
+
+    .invite-icon {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        border-radius: 50%;
+        background: linear-gradient(135deg,#efc79e,#dca878);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        box-shadow: 0 5px 12px rgba(218,168,120,.18);
+    }
+
+    .invite-text-col {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .invite-text-col label {
+        display: block;
+        font-size: 8px;
+        font-weight: 800;
+        color: #c18d5d;
+        text-transform: uppercase;
+        margin-bottom: 2px;
+        letter-spacing: .4px;
+    }
+
+    .invite-url-string {
+        font-size: 9px;
+        color: var(--text-dark);
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        height: 15px;
+        line-height: 15px;
+    }
+
+    .btn-action-copy {
+        border: 0;
+        background: linear-gradient(135deg,#e7bc91,#d39b68);
+        color: #ffffff;
+        padding: 8px 12px;
+        border-radius: 50px;
+        font-size: 9px;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        box-shadow: 0 5px 12px rgba(207,151,101,.18);
+    }
+
+    /* =========================
+       TITLE
+    ========================= */
+
+    .referral-title {
+        margin: 0 15px 10px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .referral-title-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255,255,255,.85);
+        color: var(--primary-green);
+        font-size: 11px;
+        box-shadow: 0 4px 12px rgba(57,130,165,.08);
+    }
+
+    .referral-title span {
+        font-size: 11px;
+        font-weight: 700;
+        color: #30404b;
+    }
+
+    /* =========================
+       3 CARDS
+       2 POR LINHA
+    ========================= */
+
+    .level-tab-bar {
+        padding: 0 15px 18px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .level-tab-btn {
+        position: relative;
+        min-height: 100px;
+        overflow: hidden;
+        background: rgba(255,255,255,.88);
+        border: 1px solid rgba(255,255,255,.95);
+        border-radius: 24px;
+        padding: 14px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        text-align: center;
+        cursor: pointer;
+
+        box-shadow:
+            0 9px 22px rgba(48,121,159,.09),
+            inset 0 1px 0 rgba(255,255,255,.8);
+
+        transition: all .2s ease;
+    }
+
+    .level-tab-btn:nth-child(3) {
+        grid-column: 1 / 2;
+    }
+
+    .level-tab-btn::before {
+        content: "";
+        position: absolute;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: rgba(107,203,246,.08);
+        right: -30px;
+        bottom: -35px;
+    }
+
+    .level-tab-btn::after {
+        content: "";
+        position: absolute;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.75);
+        left: -15px;
+        top: -15px;
+    }
+
+    .level-tab-btn i {
+        position: relative;
+        z-index: 2;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #edf4f7;
+        color: #8b9ba6;
+        font-size: 12px;
+    }
+
+    .level-tab-btn span {
+        position: relative;
+        z-index: 2;
+        font-size: 10px;
+        font-weight: 800;
+        color: #34414a;
+    }
+
+    .level-tab-btn small {
+        position: relative;
+        z-index: 2;
+        font-size: 8px;
+        color: #8a9aa6;
+        font-weight: 500;
+    }
+
+    .level-tab-btn.active {
+        background: linear-gradient(
+            145deg,
+            rgba(255,255,255,.98),
+            rgba(239,253,247,.95)
+        );
+
+        border-color: rgba(28,189,111,.30);
+
+        box-shadow:
+            0 10px 25px rgba(28,189,111,.12),
+            inset 0 1px 0 rgba(255,255,255,1);
+
+        transform: translateY(-2px);
+    }
+
+    .level-tab-btn.active i {
+        color: #ffffff;
+        background: linear-gradient(135deg,#2dd77e,#13ae65);
+        box-shadow: 0 6px 13px rgba(28,189,111,.22);
+    }
+
+    .level-tab-btn.active span {
+        color: var(--primary-green);
+    }
+
+    /* =========================
+       CONTENT
+    ========================= */
+
+    .team-content-area {
+        padding: 0 15px;
+    }
+
+    .tab-view {
+        display: none;
+        overflow: hidden;
+        background: rgba(255,255,255,.88);
+        border: 1px solid rgba(255,255,255,.95);
+        border-radius: 22px;
+        box-shadow: 0 9px 25px rgba(53,126,162,.08);
+        backdrop-filter: blur(10px);
+    }
+
+    .tab-view.active {
+        display: block;
+    }
+
+    /* =========================
+       HEADER DA LISTA
+    ========================= */
+
+    .list-header-row {
+        display: grid;
+        grid-template-columns: 1.05fr 1.15fr .7fr;
+        padding: 11px 12px;
+        background: rgba(239,248,252,.80);
+        border-bottom: 1px solid #e5f0f5;
+        font-size: 8px;
+        font-weight: 700;
+        color: #8294a3;
+        text-transform: uppercase;
+    }
+
+    .list-header-row span:nth-child(3) {
+        text-align: right;
+    }
+
+    /* =========================
+       USER ROW
+    ========================= */
+
+    .user-record-row {
+        display: grid;
+        grid-template-columns: 1.05fr 1.15fr .7fr;
+        align-items: center;
+        padding: 13px 12px;
+        border-bottom: 1px solid #edf4f7;
+        background: rgba(255,255,255,.62);
+    }
+
+    .user-record-row:last-child {
+        border-bottom: 0;
+    }
+
+    .user-date {
+        font-size: 9px;
+        color: #8294a3;
+        font-weight: 600;
+    }
+
+    .user-phone {
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--text-dark);
+        display: block;
+        margin-bottom: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .badge-status {
+        font-size: 7px;
+        font-weight: 800;
+        padding: 3px 6px;
+        border-radius: 50px;
+        width: fit-content;
+        max-width: 100%;
+        text-transform: uppercase;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .status-vip {
+        background: #e8faf1;
+        color: #25a65f;
+        border: 1px solid #c7efd8;
+    }
+
+    .status-intern {
+        background: #edf3f6;
+        color: #8294a3;
+    }
+
+    .user-commission-val {
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--primary-green);
+        text-align: right;
+    }
+
+    /* =========================
+       EMPTY
+    ========================= */
+
+    .empty-state-box {
+        text-align: center;
+        padding: 48px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .empty-illustration {
+        width: 95px;
+        height: auto;
+        opacity: .12;
+        margin-bottom: 12px;
+    }
+
+    .empty-state-box p {
+        margin: 0;
+        font-size: 10px;
+        color: #8294a3;
+        font-weight: 500;
+    }
+
+    /* =========================
+       SMALL SCREENS
+    ========================= */
+
+    @media (max-width: 360px) {
+
+        .level-tab-bar {
+            gap: 9px;
+        }
+
+        .level-tab-btn {
+            min-height: 92px;
+            border-radius: 21px;
+        }
+
+        .level-tab-btn span {
+            font-size: 9px;
+        }
+
+        .level-tab-btn small {
+            font-size: 7px;
+        }
+
+        .banner-item-value {
+            font-size: 14px;
+        }
+    }
+</style>
+
+
+<div class="container">
+
+    <!-- NAVBAR -->
+    <div class="top-navbar">
+
+        <a href="{% url 'perfil' %}">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+
+        <h1>meu time</h1>
+
+    </div>
+
+
+    <!-- RESUMO -->
+    <div class="summary-banner">
+
+        <div class="banner-grid">
+
+            <div class="banner-item">
+
+                <div class="banner-item-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+
+                <span class="banner-item-label">
+                    comissão promocional total (Kz)
+                </span>
+
+                <div class="banner-item-value" id="top-subsidy-display">
+                    {{ subsidy_balance|default:"0.00" }}
+                </div>
+
+            </div>
+
+
+            <div class="banner-item">
+
+                <div class="banner-item-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+
+                <span class="banner-item-label">
+                    Número de novas pessoas
+                </span>
+
+                <div class="banner-item-value">
+                    {{ team_count|default:"0" }}
+                </div>
+
+            </div>
+
+
+            <div class="banner-item">
+
+                <div class="banner-item-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+
+                <span class="banner-item-label">
+                    Tamanho da equipe
+                </span>
+
+                <div class="banner-item-value">
+                    {{ team_count|default:"0" }}
+                </div>
+
+            </div>
+
+
+            <div class="banner-item">
+
+                <div class="banner-item-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+
+                <span class="banner-item-label">
+                    Número de convidados ativos
+                </span>
+
+                <div class="banner-item-value">
+                    {{ level_a_investors|default:"0" }}
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LINK -->
+    <div class="floating-invite-strip">
+
+        <div class="invite-icon">
+            <i class="fas fa-link"></i>
+        </div>
+
+        <div class="invite-text-col">
+
+            <label>Meu link de indicação</label>
+
+            <div class="invite-url-string" id="shareUrlLink">
+                {{ invite_link }}
+            </div>
+
+        </div>
+
+        <button class="btn-action-copy" onclick="triggerCopyUrl()">
+            <i class="fas fa-copy"></i>
+            Copiar
+        </button>
+
+    </div>
+
+
+    <!-- TÍTULO -->
+    <div class="referral-title">
+
+        <div class="referral-title-icon">
+            <i class="fas fa-layer-group"></i>
+        </div>
+
+        <span>Equipe de indicação</span>
+
+    </div>
+
+
+    <!-- 3 CARDS -->
+    <div class="level-tab-bar">
+
+        <div class="level-tab-btn active"
+             onclick="openLevelTab(event, 'level-a')">
+
+            <i class="fas fa-user-friends"></i>
+
+            <span>Nível 1</span>
+
+            <small>
+                Diretos ({{ level_a_count|default:"0" }})
+            </small>
+
+        </div>
+
+
+        <div class="level-tab-btn"
+             onclick="openLevelTab(event, 'level-b')">
+
+            <i class="fas fa-users"></i>
+
+            <span>Nível 2</span>
+
+            <small>
+                Indiretos ({{ level_b_count|default:"0" }})
+            </small>
+
+        </div>
+
+
+        <div class="level-tab-btn"
+             onclick="openLevelTab(event, 'level-c')">
+
+            <i class="fas fa-network-wired"></i>
+
+            <span>Nível 3</span>
+
+            <small>
+                Indiretos ({{ level_c_count|default:"0" }})
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONTEÚDO -->
+    <div class="team-content-area">
+
+
+        <!-- LEVEL A -->
+
+        <div id="level-a" class="tab-view active">
+
+            <div class="list-header-row">
+                <span>Hora do registro</span>
+                <span>Número da conta</span>
+                <span>Comissão</span>
+            </div>
+
+            {% for guest in level_a_members %}
+
+            <div class="user-record-row">
+
+                <div>
+                    <span class="user-date">
+                        {{ guest.date_joined|date:"d/m/Y" }}
+                    </span>
+                </div>
+
+                <div>
+
+                    <span class="user-phone">
+                        {{ guest.phone_number }}
+                    </span>
+
+                    {% if guest.level_active %}
+
+                        <div class="badge-status status-vip">
+                            {{ guest.nome_do_plano_activo|default:"PLANO ATIVO" }}
+                        </div>
+
+                    {% else %}
+
+                        <div class="badge-status status-intern">
+                            ESTAGIÁRIO
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <div>
+                    <span class="user-commission-val">
+                        10%
+                    </span>
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="empty-state-box">
+
+                <img
+                    src="https://cdn-icons-png.flaticon.com/512/5058/5058414.png"
+                    class="empty-illustration"
+                    alt="Nenhum dado"
+                >
+
+                <p>
+                    Nenhum afiliado encontrado neste nível.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- LEVEL B -->
+
+        <div id="level-b" class="tab-view">
+
+            <div class="list-header-row">
+                <span>Hora do registro</span>
+                <span>Número da conta</span>
+                <span>Comissão</span>
+            </div>
+
+            {% for guest in level_b_members %}
+
+            <div class="user-record-row">
+
+                <div>
+                    <span class="user-date">
+                        {{ guest.date_joined|date:"d/m/Y" }}
+                    </span>
+                </div>
+
+                <div>
+
+                    <span class="user-phone">
+                        {{ guest.phone_number }}
+                    </span>
+
+                    {% if guest.level_active %}
+
+                        <div class="badge-status status-vip">
+                            {{ guest.nome_do_plano_activo|default:"PLANO ATIVO" }}
+                        </div>
+
+                    {% else %}
+
+                        <div class="badge-status status-intern">
+                            ESTAGIÁRIO
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <div>
+                    <span class="user-commission-val">
+                        2%
+                    </span>
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="empty-state-box">
+
+                <img
+                    src="https://cdn-icons-png.flaticon.com/512/5058/5058414.png"
+                    class="empty-illustration"
+                    alt="Nenhum dado"
+                >
+
+                <p>
+                    Nenhum afiliado encontrado neste nível.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- LEVEL C -->
+
+        <div id="level-c" class="tab-view">
+
+            <div class="list-header-row">
+                <span>Hora do registro</span>
+                <span>Número da conta</span>
+                <span>Comissão</span>
+            </div>
+
+            {% for guest in level_c_members %}
+
+            <div class="user-record-row">
+
+                <div>
+                    <span class="user-date">
+                        {{ guest.date_joined|date:"d/m/Y" }}
+                    </span>
+                </div>
+
+                <div>
+
+                    <span class="user-phone">
+                        {{ guest.phone_number }}
+                    </span>
+
+                    {% if guest.level_active %}
+
+                        <div class="badge-status status-vip">
+                            {{ guest.nome_do_plano_activo|default:"PLANO ATIVO" }}
+                        </div>
+
+                    {% else %}
+
+                        <div class="badge-status status-intern">
+                            ESTAGIÁRIO
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <div>
+                    <span class="user-commission-val">
+                        1%
+                    </span>
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="empty-state-box">
+
+                <img
+                    src="https://cdn-icons-png.flaticon.com/512/5058/5058414.png"
+                    class="empty-illustration"
+                    alt="Nenhum dado"
+                >
+
+                <p>
+                    Nenhum afiliado encontrado neste nível.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    function openLevelTab(evt, levelId) {
+
+        const tabViews = document.getElementsByClassName("tab-view");
+
+        for (let i = 0; i < tabViews.length; i++) {
+            tabViews[i].classList.remove("active");
+        }
+
+        const tabBtns = document.getElementsByClassName("level-tab-btn");
+
+        for (let i = 0; i < tabBtns.length; i++) {
+            tabBtns[i].classList.remove("active");
+        }
+
+        document.getElementById(levelId).classList.add("active");
+
+        evt.currentTarget.classList.add("active");
+    }
+
+
+    function triggerCopyUrl() {
+
+        const textToCopy =
+            document.getElementById('shareUrlLink').innerText;
+
+        navigator.clipboard.writeText(textToCopy).then(() => {
+
+            alert("Link de convite copiado com sucesso!");
+
+        }).catch(err => {
+
+            console.error("Erro ao copiar: ", err);
+
+        });
+
+    }
+
+
+    document.addEventListener('DOMContentLoaded', function() {
+
+        const rawBalance =
+            parseFloat(
+                "{{ subsidy_balance|default:'0' }}".replace(',', '.')
+            );
+
+        document.getElementById('top-subsidy-display').innerText =
+            rawBalance.toFixed(2) + " Kz";
+
+    });
+
+</script>
+
+{% endblock %}
+```

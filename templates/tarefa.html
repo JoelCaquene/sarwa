@@ -1,0 +1,2410 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}sarwa - Tarefas{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet">
+
+<style>
+
+:root {
+    --blue-1: #2f9eea;
+    --blue-2: #147dcc;
+    --blue-3: #075fa8;
+
+    --baby-blue: #eef9ff;
+    --baby-blue-2: #e4f5ff;
+
+    --text: #172638;
+    --muted: #7890a5;
+
+    --white: #ffffff;
+
+    --green: #16b978;
+    --green-dark: #07925c;
+
+    --border: #d5e8f4;
+
+    --shadow-soft: 0 8px 25px rgba(38, 126, 181, 0.10);
+    --shadow-blue: 0 12px 30px rgba(24, 133, 208, 0.20);
+}
+
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    background:
+        radial-gradient(circle at 15% 5%, rgba(255,255,255,.95), transparent 30%),
+        linear-gradient(180deg, #f2fbff 0%, #e7f6ff 100%) !important;
+
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    overflow-x: hidden;
+
+    padding-bottom: 100px;
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.tasks-page {
+    width: 100%;
+    max-width: 500px;
+    min-height: 100vh;
+    margin: 0 auto;
+
+    position: relative;
+
+    background:
+        radial-gradient(circle at 85% 10%, rgba(255,255,255,.75), transparent 25%),
+        linear-gradient(180deg, #f4fbff 0%, #e8f7ff 100%);
+
+    overflow-x: hidden;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.tasks-navbar {
+    height: 76px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 16px;
+
+    background: rgba(255,255,255,.82);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border-bottom: 1px solid rgba(201,225,239,.65);
+
+    position: sticky;
+    top: 0;
+
+    z-index: 100;
+}
+
+.back-button {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+
+    color: #26394a;
+
+    text-decoration: none;
+
+    box-shadow:
+        0 5px 18px rgba(51,117,157,.12);
+
+    transition: .2s;
+}
+
+.back-button:active {
+    transform: scale(.94);
+}
+
+.back-button i {
+    font-size: 15px;
+}
+
+.nav-title {
+    flex: 1;
+
+    text-align: center;
+
+    margin-right: 42px;
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+    letter-spacing: -.3px;
+
+    color: #172638;
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.tasks-content {
+    padding: 14px;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.task-hero {
+
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 17px;
+
+    border-radius: 27px;
+
+    color: white;
+
+    background:
+        radial-gradient(circle at 90% 10%, rgba(255,255,255,.25), transparent 30%),
+        linear-gradient(135deg, #35aaf0 0%, #1685d2 55%, #086bb6 100%);
+
+    box-shadow: var(--shadow-blue);
+
+    margin-bottom: 15px;
+}
+
+.task-hero::after {
+    content: "";
+
+    position: absolute;
+
+    width: 130px;
+    height: 130px;
+
+    right: -45px;
+    bottom: -55px;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.08);
+}
+
+.hero-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    position: relative;
+    z-index: 2;
+}
+
+.hero-icon {
+
+    width: 43px;
+    height: 43px;
+
+    border-radius: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255,255,255,.14);
+
+    border: 1px solid rgba(255,255,255,.25);
+
+    flex-shrink: 0;
+}
+
+.hero-icon i {
+    font-size: 20px;
+}
+
+.hero-title {
+    margin: 0;
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+    letter-spacing: -.3px;
+}
+
+.hero-subtitle {
+    margin: 3px 0 0;
+
+    font-size: 10px;
+
+    color: rgba(255,255,255,.88);
+
+    font-weight: 500;
+}
+
+.hero-description {
+
+    position: relative;
+    z-index: 2;
+
+    margin: 13px 0 0;
+
+    font-size: 11px;
+
+    line-height: 1.55;
+
+    color: rgba(255,255,255,.94);
+
+    max-width: 330px;
+}
+
+/* =========================
+   STEPS
+========================= */
+
+.steps-container {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 8px;
+
+    margin-bottom: 16px;
+}
+
+.step-item {
+
+    height: 46px;
+
+    border-radius: 16px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 7px 10px;
+
+    background: rgba(255,255,255,.74);
+
+    border: 1px solid var(--border);
+
+    transition: .25s;
+}
+
+.step-number {
+
+    width: 30px;
+    height: 30px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: #f5fbff;
+
+    color: #91a8ba;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    border: 1px solid #d5e8f4;
+}
+
+.step-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.step-text strong {
+
+    font-size: 10px;
+
+    color: #6d8598;
+
+    font-weight: 700;
+}
+
+.step-text span {
+
+    font-size: 9px;
+
+    color: #9aabba;
+
+    margin-top: 2px;
+}
+
+.step-item.active {
+
+    background: #ffffff;
+
+    border-color: #82c9ef;
+
+    box-shadow: 0 6px 18px rgba(38,139,203,.10);
+}
+
+.step-item.active .step-number {
+
+    background: linear-gradient(135deg,#2ea6ef,#117bc5);
+
+    color: #ffffff;
+
+    border-color: transparent;
+}
+
+.step-item.active .step-text strong {
+    color: #1684cf;
+}
+
+/* =========================
+   SECTION HEADER
+========================= */
+
+.section-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin: 4px 2px 10px;
+}
+
+.section-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    color: #1d3448;
+}
+
+.section-title-icon {
+
+    width: 27px;
+    height: 27px;
+
+    border-radius: 9px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #dff3ff;
+
+    color: #1688d5;
+
+    font-size: 11px;
+}
+
+.stock-count {
+
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    background: #ffffff;
+
+    border: 1px solid #d7eaf5;
+
+    color: #198bd7;
+
+    font-size: 9px;
+
+    font-weight: 800;
+}
+
+/* =========================
+   STOCK LIST
+========================= */
+
+.stocks-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+/* =========================
+   STOCK CARD
+========================= */
+
+.stock-item {
+
+    width: 100%;
+
+    min-height: 61px;
+
+    padding: 9px 11px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    border-radius: 19px;
+
+    background:
+        linear-gradient(135deg,
+        rgba(255,255,255,.98),
+        rgba(249,253,255,.94));
+
+    border: 1px solid #d5e8f4;
+
+    box-shadow:
+        0 5px 15px rgba(57,127,165,.055);
+
+    cursor: pointer;
+
+    transition:
+        transform .18s ease,
+        border-color .18s ease,
+        box-shadow .18s ease;
+
+    position: relative;
+}
+
+.stock-item:active {
+    transform: scale(.985);
+}
+
+.stock-item.selected {
+
+    border-color: #3aa8e8;
+
+    background:
+        linear-gradient(135deg,#ffffff,#eef9ff);
+
+    box-shadow:
+        0 8px 22px rgba(28,139,205,.14);
+}
+
+/* Stock icon */
+
+.stock-logo {
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 13px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background:
+        linear-gradient(145deg,#eaf8ff,#dff2fc);
+
+    border: 1px solid #cce7f5;
+
+    color: #178bd7;
+
+    position: relative;
+}
+
+.stock-logo i {
+    font-size: 17px;
+}
+
+/* Stock info */
+
+.stock-info {
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+.stock-name {
+
+    display: block;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    color: #1d3041;
+
+    line-height: 1.2;
+}
+
+.stock-code {
+
+    display: block;
+
+    margin-top: 4px;
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    color: #8ca2b3;
+
+    letter-spacing: .3px;
+}
+
+/* Stock status */
+
+.stock-status {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-end;
+
+    gap: 4px;
+}
+
+.stock-price {
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    color: #6f8799;
+}
+
+.stock-radio {
+
+    width: 20px;
+    height: 20px;
+
+    border-radius: 50%;
+
+    border: 2px solid #c9deeb;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+
+    transition: .2s;
+}
+
+.stock-radio::after {
+
+    content: "";
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    transform: scale(0);
+
+    transition: .2s;
+}
+
+.stock-item.selected .stock-radio {
+
+    border-color: #188bd6;
+
+    background: #188bd6;
+}
+
+.stock-item.selected .stock-radio::after {
+    transform: scale(1);
+}
+
+/* =========================
+   SELECTED INFO
+========================= */
+
+.selected-information {
+
+    display: none;
+
+    margin-top: 12px;
+
+    padding: 13px;
+
+    border-radius: 19px;
+
+    background:
+        linear-gradient(135deg,#ffffff,#edf9ff);
+
+    border: 1px solid #cde8f6;
+
+    box-shadow: var(--shadow-soft);
+
+    animation: showSelected .25s ease;
+}
+
+.selected-information.visible {
+    display: block;
+}
+
+@keyframes showSelected {
+
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.selected-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 10px;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    color: #21394c;
+}
+
+.selected-title i {
+    color: #188bd6;
+}
+
+.selected-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3,1fr);
+
+    gap: 7px;
+}
+
+.selected-box {
+
+    padding: 8px 6px;
+
+    text-align: center;
+
+    border-radius: 11px;
+
+    background: #f4fbff;
+
+    border: 1px solid #e0eff7;
+}
+
+.selected-box small {
+
+    display: block;
+
+    font-size: 7px;
+
+    color: #8aa0b1;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+}
+
+.selected-box strong {
+
+    display: block;
+
+    margin-top: 3px;
+
+    font-size: 10px;
+
+    color: #1d384d;
+
+    font-weight: 800;
+}
+
+/* =========================
+   FIXED BOTTOM ACTION
+========================= */
+
+.bottom-action-area {
+
+    position: fixed;
+
+    left: 50%;
+
+    bottom: 0;
+
+    transform: translateX(-50%);
+
+    width: 100%;
+
+    max-width: 500px;
+
+    padding: 9px 14px 13px;
+
+    z-index: 999;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(232,247,255,0),
+            rgba(232,247,255,.96) 28%,
+            rgba(232,247,255,1)
+        );
+
+    pointer-events: none;
+}
+
+.bottom-action-inner {
+
+    pointer-events: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 7px;
+
+    border-radius: 19px;
+
+    background: rgba(255,255,255,.94);
+
+    backdrop-filter: blur(15px);
+
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(197,224,239,.95);
+
+    box-shadow:
+        0 -3px 25px rgba(54,123,160,.12),
+        0 7px 25px rgba(54,123,160,.10);
+}
+
+/* selected mini info */
+
+.bottom-selected {
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding-left: 6px;
+}
+
+.bottom-selected-label {
+
+    display: block;
+
+    font-size: 7px;
+
+    color: #8ba1b2;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+}
+
+.bottom-selected-name {
+
+    display: block;
+
+    margin-top: 2px;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    color: #20384b;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+/* Main action button */
+
+.bottom-action-button {
+
+    min-width: 142px;
+
+    height: 43px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(135deg,#2ea8ef,#0879c6);
+
+    box-shadow:
+        0 7px 17px rgba(19,132,202,.25);
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.bottom-action-button:active {
+    transform: scale(.97);
+}
+
+.bottom-action-button:disabled {
+
+    background: #d5e3eb;
+
+    color: #91a4b2;
+
+    box-shadow: none;
+
+    cursor: not-allowed;
+}
+
+.bottom-action-button.sell-mode {
+
+    background:
+        linear-gradient(135deg,#19c58a,#079c68);
+
+    box-shadow:
+        0 7px 17px rgba(10,170,111,.25);
+}
+
+.bottom-action-button i {
+    font-size: 13px;
+}
+
+/* =========================
+   SELL SUCCESS
+========================= */
+
+.success-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(16,42,60,.48);
+
+    backdrop-filter: blur(7px);
+
+    z-index: 2000;
+}
+
+.success-modal.show {
+    display: flex;
+}
+
+.success-box {
+
+    width: 100%;
+
+    max-width: 340px;
+
+    padding: 25px 20px 20px;
+
+    border-radius: 27px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(145deg,#ffffff,#f0faff);
+
+    border: 1px solid #d6ebf6;
+
+    box-shadow:
+        0 20px 60px rgba(25,95,135,.25);
+
+    animation: modalIn .25s ease;
+}
+
+@keyframes modalIn {
+
+    from {
+        opacity: 0;
+        transform: scale(.94) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.success-icon {
+
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto 14px;
+
+    border-radius: 22px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg,#dffbee,#c8f7e3);
+
+    color: #0aab70;
+
+    font-size: 27px;
+}
+
+.success-box h2 {
+
+    margin: 0;
+
+    font-size: 19px;
+
+    font-weight: 800;
+
+    color: #1b3347;
+}
+
+.success-box p {
+
+    margin: 9px 0 18px;
+
+    font-size: 11px;
+
+    line-height: 1.6;
+
+    color: #7890a2;
+}
+
+.close-success {
+
+    width: 100%;
+
+    height: 44px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background: #edf7fc;
+
+    color: #197fbd;
+
+    font-family: inherit;
+
+    font-weight: 800;
+
+    font-size: 11px;
+
+    cursor: pointer;
+}
+
+/* =========================
+   PROCESSING
+========================= */
+
+.processing-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: rgba(12,39,58,.42);
+
+    backdrop-filter: blur(7px);
+
+    z-index: 3000;
+}
+
+.processing-box {
+
+    width: 190px;
+
+    padding: 25px 15px;
+
+    border-radius: 22px;
+
+    text-align: center;
+
+    background: #ffffff;
+
+    box-shadow: 0 20px 60px rgba(0,0,0,.18);
+}
+
+.processing-icon {
+
+    width: 55px;
+    height: 55px;
+
+    margin: 0 auto 12px;
+
+    border-radius: 18px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #e8f7ff;
+
+    color: #168bd6;
+
+    font-size: 22px;
+}
+
+.processing-box strong {
+
+    display: block;
+
+    font-size: 12px;
+
+    color: #233c4f;
+}
+
+.processing-box span {
+
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 9px;
+
+    color: #8ca1b0;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 360px) {
+
+    .tasks-content {
+        padding: 11px;
+    }
+
+    .stock-item {
+        min-height: 58px;
+        padding: 8px 9px;
+    }
+
+    .stock-logo {
+        width: 39px;
+        height: 39px;
+    }
+
+    .bottom-action-button {
+        min-width: 130px;
+    }
+}
+
+</style>
+
+
+<div class="tasks-page">
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <div class="tasks-navbar">
+
+        <a href="{% url 'menu' %}" class="back-button">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+
+        <div class="nav-title">
+            Tarefas
+        </div>
+
+    </div>
+
+
+    <main class="tasks-content">
+
+        <!-- =========================
+             HERO
+        ========================== -->
+
+        <section class="task-hero">
+
+            <div class="hero-top">
+
+                <div class="hero-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+
+                <div>
+                    <h1 class="hero-title">
+                        Tarefa Diária
+                    </h1>
+
+                    <p class="hero-subtitle">
+                        Selecione uma ação para continuar
+                    </p>
+                </div>
+
+            </div>
+
+            <p class="hero-description">
+                Escolha uma das ações disponíveis abaixo.
+                Depois da seleção, confirme a compra e avance
+                para a segunda etapa da tarefa.
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+             ETAPAS
+        ========================== -->
+
+        <div class="steps-container">
+
+            <div class="step-item active" id="stepBuy">
+
+                <div class="step-number">
+                    1
+                </div>
+
+                <div class="step-text">
+
+                    <strong>
+                        Comprar
+                    </strong>
+
+                    <span>
+                        Selecionar ação
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="step-item" id="stepSell">
+
+                <div class="step-number">
+                    2
+                </div>
+
+                <div class="step-text">
+
+                    <strong>
+                        Vender
+                    </strong>
+
+                    <span>
+                        Finalizar tarefa
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             HEADER AÇÕES
+        ========================== -->
+
+        <div class="section-header">
+
+            <div class="section-title">
+
+                <div class="section-title-icon">
+                    <i class="fas fa-building-columns"></i>
+                </div>
+
+                <span>
+                    Ações disponíveis
+                </span>
+
+            </div>
+
+            <div class="stock-count">
+                14 ações
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             LISTA DE AÇÕES
+        ========================== -->
+
+        <div class="stocks-list">
+
+
+            <!-- APPLE -->
+
+            <div class="stock-item"
+                 data-stock="Apple"
+                 data-code="AAPL"
+                 data-price="AAPL"
+                 onclick="selectStock(this)">
+
+                <div class="stock-logo">
+                    <i class="fab fa-apple"></i>
+                </div>
+
+                <div class="stock-info">
+
+                    <span class="stock-name">
+                        Apple
+                    </span>
+
+                    <span class="stock-code">
+                        AAPL
+                    </span>
+
+                </div>
+
+                <div class="stock-status">
+
+                    <span class="stock-price">
+                        AAPL
+                    </span>
+
+                    <div class="stock-radio"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MICROSOFT -->
+
+            <div class="stock-item"
+                 data-stock="Microsoft"
+                 data-code="MSFT"
+                 onclick="selectStock(this)">
+
+                <div class="stock-logo">
+                    <i class="fab fa-microsoft"></i>
+                </div>
+
+                <div class="stock-info">
+
+                    <span class="stock-name">
+                        Microsoft
+                    </span>
+
+                    <span class="stock-code">
+                        MSFT
+                    </span>
+
+                </div>
+
+                <div class="stock-status">
+
+                    <span class="stock-price">
+                        MSFT
+                    </span>
+
+                    <div class="stock-radio"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- AMAZON -->
+
+            <div class="stock-item"
+                 data-stock="Amazon"
+                 data-code="AMZN"
+                 onclick="selectStock(this)">
+
+                <div class="stock-logo">
+                    <i class="fab fa-amazon"></i>
+                </div>
+
+                <div class="stock-info">
+
+                    <span class="stock-name">
+                        Amazon
+                    </span>
+
+                    <span class="stock-code">
+                        AMZN
+                    </span>
+
+                </div>
+
+                <div class="stock-status">
+
+                    <span class="stock-price">
+                        AMZN
+                    </span>
+
+                    <div class="stock-radio"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- NVIDIA -->
+
+            <div class="stock-item"
+                 data-stock="NVIDIA"
+                 data-code="NVDA"
+                 onclick="selectStock(this)">
+
+                <div class="stock-logo">
+                    <i class="fas fa-microchip"></i>
+                </div>
+
+                <div class="stock-info">
+
+                    <span class="stock-name">
+                        NVIDIA
+                    </span>
+
+                    <span class="stock-code">
+                        NVDA
+                    </span>
+
+                </div>
+
+                <div class="stock-status">
+
+                    <span class="stock-price">
+                        NVDA
+                    </span>
+
+                    <div class="stock-radio"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TESLA -->
+
+            <div class="stock-item"
+                 data-stock="Tesla"
+                 data-code="TSLA"
+                 onclick="selectStock(this)">
+
+                <div class="stock-logo">
+                    <i class="fas fa-car-side"></i>
+                </div>
+
+                <div class="stock-info">
+
+                    <span class="stock-name">
+                        Tesla
+                    </span>
+
+                    <span class="stock-code">
+                        TSLA
+                    </span>
+
+                </div>
+
+                <div class="stock-status">
+
+                    <span class="stock-price">
+                        TSLA
+                    </span>
+
+                    <div class="stock-radio"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- META -->
+
+            <div class="stock-item"
+                 data-stock="Meta Platforms"
+                 data-code="META"
+                 onclick="selectStock(this)">
+
+                <div class="stock-logo">
+                    <i class="fab fa-meta"></i>
+                </div>
+
+                <div class="stock-info">
+
+                    <span class="stock-name">
+                        Meta Platforms
+                    </span>
+
+                    <span class="stock-code">
+                        META
+                    </span>
+
+                </div>
+
+                <div class="stock-status">
+
+                    <span class="stock-price">
+                        META
+                    </span>
+
+                    <div class="stock-radio"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- GOOGLE -->
+
+            <div class="stock-item"
+                 data-stock="Alphabet"
+                 data-code="GOOGL"
+                 onclick="selectStock(this)">
+
+                <div class="stock-logo">
+                    <i class="fab fa-google"></i>
+                </div>
+
+                <div class="stock-info">
+
+                    <span class="stock-name">
+                        Alphabet
+                    </span>
+
+                    <span class="stock-code">
+                        GOOGL
+                    </span>
+
+                </div>
+
+                <div class="stock-status">
+
+                    <span class="stock-price">
+                        GOOGL
+                    </span>
+
+                    <div class="stock-radio"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- NETFLIX -->
+
+            <div class="stock-item"
+                 data-stock="Netflix"
+                 data-code="NFLX"
+                 onclick="selectStock(this)">
+
+                <div class="stock-logo">
+                    <i class="fas fa-play"></i>
+                </div>
+
+                <div class="stock-info">
+
+                    <span class="stock-name">
+                        Netflix
+                    </span>
+
+                    <span class="stock-code">
+                        NFLX
+                    </span>
+
+                </div>
+
+                <div class="stock-status">
+
+                    <span class="stock-price">
+                        NFLX
+                    </span>
+
+                    <div class="stock-radio"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- COCA COLA -->
+
+            <div class="stock-item"
+                 data-stock="Coca-Cola"
+                 data-code="KO"
+                 onclick="selectStock(this)">
+
+                <div class="stock-logo">
+                    <i class="fas fa-bottle-water"></i>
+                </div>
+
+                <div class="stock-info">
+
+                    <span class="stock-name">
+                        Coca-Cola
+                    </span>
+
+                    <span class="stock-code">
+                        KO
+                    </span>
+
+                </div>
+
+                <div class="stock-status">
+
+                    <span class="stock-price">
+                        KO
+                    </span>
+
+                    <div class="stock-radio"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- VISA -->
+
+            <div class="stock-item"
+                 data-stock="Visa"
+                 data-code="V"
+                 onclick="selectStock(this)">
+
+                <div class="stock-logo">
+                    <i class="fab fa-cc-visa"></i>
+                </div>
+
+                <div class="stock-info">
+
+                    <span class="stock-name">
+                        Visa
+                    </span>
+
+                    <span class="stock-code">
+                        V
+                    </span>
+
+                </div>
+
+                <div class="stock-status">
+
+                    <span class="stock-price">
+                        V
+                    </span>
+
+                    <div class="stock-radio"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PAYPAL -->
+
+            <div class="stock-item"
+                 data-stock="PayPal"
+                 data-code="PYPL"
+                 onclick="selectStock(this)">
+
+                <div class="stock-logo">
+                    <i class="fab fa-paypal"></i>
+                </div>
+
+                <div class="stock-info">
+
+                    <span class="stock-name">
+                        PayPal
+                    </span>
+
+                    <span class="stock-code">
+                        PYPL
+                    </span>
+
+                </div>
+
+                <div class="stock-status">
+
+                    <span class="stock-price">
+                        PYPL
+                    </span>
+
+                    <div class="stock-radio"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- INTEL -->
+
+            <div class="stock-item"
+                 data-stock="Intel"
+                 data-code="INTC"
+                 onclick="selectStock(this)">
+
+                <div class="stock-logo">
+                    <i class="fas fa-microchip"></i>
+                </div>
+
+                <div class="stock-info">
+
+                    <span class="stock-name">
+                        Intel
+                    </span>
+
+                    <span class="stock-code">
+                        INTC
+                    </span>
+
+                </div>
+
+                <div class="stock-status">
+
+                    <span class="stock-price">
+                        INTC
+                    </span>
+
+                    <div class="stock-radio"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- NIKE -->
+
+            <div class="stock-item"
+                 data-stock="Nike"
+                 data-code="NKE"
+                 onclick="selectStock(this)">
+
+                <div class="stock-logo">
+                    <i class="fas fa-shoe-prints"></i>
+                </div>
+
+                <div class="stock-info">
+
+                    <span class="stock-name">
+                        Nike
+                    </span>
+
+                    <span class="stock-code">
+                        NKE
+                    </span>
+
+                </div>
+
+                <div class="stock-status">
+
+                    <span class="stock-price">
+                        NKE
+                    </span>
+
+                    <div class="stock-radio"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- McDONALD'S -->
+
+            <div class="stock-item"
+                 data-stock="McDonald's"
+                 data-code="MCD"
+                 onclick="selectStock(this)">
+
+                <div class="stock-logo">
+                    <i class="fas fa-burger"></i>
+                </div>
+
+                <div class="stock-info">
+
+                    <span class="stock-name">
+                        McDonald's
+                    </span>
+
+                    <span class="stock-code">
+                        MCD
+                    </span>
+
+                </div>
+
+                <div class="stock-status">
+
+                    <span class="stock-price">
+                        MCD
+                    </span>
+
+                    <div class="stock-radio"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- IBM -->
+
+            <div class="stock-item"
+                 data-stock="IBM"
+                 data-code="IBM"
+                 onclick="selectStock(this)">
+
+                <div class="stock-logo">
+                    <i class="fas fa-server"></i>
+                </div>
+
+                <div class="stock-info">
+
+                    <span class="stock-name">
+                        IBM
+                    </span>
+
+                    <span class="stock-code">
+                        IBM
+                    </span>
+
+                </div>
+
+                <div class="stock-status">
+
+                    <span class="stock-price">
+                        IBM
+                    </span>
+
+                    <div class="stock-radio"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             SELECTED STOCK
+        ========================== -->
+
+        <div class="selected-information" id="selectedInformation">
+
+            <div class="selected-title">
+
+                <i class="fas fa-circle-check"></i>
+
+                <span id="selectedTitle">
+                    Ação selecionada
+                </span>
+
+            </div>
+
+            <div class="selected-grid">
+
+                <div class="selected-box">
+
+                    <small>
+                        Empresa
+                    </small>
+
+                    <strong id="selectedCompany">
+                        —
+                    </strong>
+
+                </div>
+
+                <div class="selected-box">
+
+                    <small>
+                        Código
+                    </small>
+
+                    <strong id="selectedCode">
+                        —
+                    </strong>
+
+                </div>
+
+                <div class="selected-box">
+
+                    <small>
+                        Estado
+                    </small>
+
+                    <strong id="selectedState">
+                        Pronta
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         BARRA INFERIOR FIXA
+    ========================== -->
+
+    <div class="bottom-action-area">
+
+        <div class="bottom-action-inner">
+
+            <div class="bottom-selected">
+
+                <span class="bottom-selected-label">
+                    Ação selecionada
+                </span>
+
+                <span class="bottom-selected-name"
+                      id="bottomSelectedName">
+                    Nenhuma ação
+                </span>
+
+            </div>
+
+            <button
+                type="button"
+                id="mainActionButton"
+                class="bottom-action-button"
+                disabled
+                onclick="mainTaskAction()">
+
+                <i class="fas fa-cart-shopping"></i>
+
+                <span id="mainActionText">
+                    Comprar ação
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     PROCESSAMENTO
+========================= -->
+
+<div class="processing-modal" id="processingModal">
+
+    <div class="processing-box">
+
+        <div class="processing-icon">
+
+            <i class="fas fa-spinner fa-spin"></i>
+
+        </div>
+
+        <strong id="processingTitle">
+            Processando tarefa...
+        </strong>
+
+        <span id="processingDescription">
+            Aguarde alguns instantes.
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     SUCESSO
+========================= -->
+
+<div class="success-modal" id="successModal">
+
+    <div class="success-box">
+
+        <div class="success-icon">
+
+            <i class="fas fa-check"></i>
+
+        </div>
+
+        <h2>
+            Tarefa concluída
+        </h2>
+
+        <p id="successMessage">
+            A operação foi concluída com sucesso.
+        </p>
+
+        <button
+            type="button"
+            class="close-success"
+            onclick="closeSuccess()">
+
+            Continuar
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   ESTADO DA TAREFA
+========================================================= */
+
+let selectedStock = null;
+
+let purchaseCompleted = false;
+
+
+/* =========================================================
+   SELECIONAR AÇÃO
+========================================================= */
+
+function selectStock(element) {
+
+    /*
+       Não permite trocar de ação depois da compra.
+       Assim mantemos a sequência:
+
+       1 - Escolher ação
+       2 - Comprar
+       3 - Vender
+    */
+
+    if (purchaseCompleted) {
+        return;
+    }
+
+    const allStocks = document.querySelectorAll('.stock-item');
+
+    allStocks.forEach(function(stock) {
+        stock.classList.remove('selected');
+    });
+
+    element.classList.add('selected');
+
+    selectedStock = {
+        name: element.dataset.stock,
+        code: element.dataset.code
+    };
+
+
+    /* Informação da ação */
+
+    document.getElementById('selectedInformation')
+        .classList.add('visible');
+
+    document.getElementById('selectedTitle').innerText =
+        selectedStock.name + ' selecionada';
+
+    document.getElementById('selectedCompany').innerText =
+        selectedStock.name;
+
+    document.getElementById('selectedCode').innerText =
+        selectedStock.code;
+
+
+    /* Barra inferior */
+
+    document.getElementById('bottomSelectedName').innerText =
+        selectedStock.name;
+
+    const button =
+        document.getElementById('mainActionButton');
+
+    button.disabled = false;
+
+}
+
+
+/* =========================================================
+   BOTÃO PRINCIPAL
+========================================================= */
+
+function mainTaskAction() {
+
+    if (!selectedStock) {
+        return;
+    }
+
+
+    /*
+       PRIMEIRA ETAPA:
+       Comprar ação
+    */
+
+    if (!purchaseCompleted) {
+
+        completePurchase();
+
+        return;
+    }
+
+
+    /*
+       SEGUNDA ETAPA:
+       Vender ação
+
+       Aqui permanece a chamada da rota existente
+       process_task.
+    */
+
+    sellStock();
+
+}
+
+
+/* =========================================================
+   COMPRAR AÇÃO
+========================================================= */
+
+function completePurchase() {
+
+    purchaseCompleted = true;
+
+
+    /*
+       Marca todas as ações como não selecionáveis.
+    */
+
+    document.querySelectorAll('.stock-item')
+        .forEach(function(stock) {
+
+            stock.style.cursor = 'default';
+
+        });
+
+
+    /*
+       Atualiza etapa 1
+    */
+
+    const stepBuy =
+        document.getElementById('stepBuy');
+
+    const stepSell =
+        document.getElementById('stepSell');
+
+    stepBuy.classList.remove('active');
+
+    stepSell.classList.add('active');
+
+
+    /*
+       Atualiza estado visual
+    */
+
+    document.getElementById('selectedState').innerText =
+        'Comprada';
+
+
+    /*
+       Muda botão inferior imediatamente
+       para VENDER.
+    */
+
+    const button =
+        document.getElementById('mainActionButton');
+
+    button.classList.add('sell-mode');
+
+    document.getElementById('mainActionText').innerText =
+        'Vender ações';
+
+
+    button.querySelector('i').className =
+        'fas fa-hand-holding-dollar';
+
+
+    /*
+       Atualiza descrição da barra inferior
+    */
+
+    document.querySelector('.bottom-selected-label')
+        .innerText = 'Ação comprada';
+
+
+    /*
+       Pequena confirmação visual
+    */
+
+    showTemporaryMessage(
+        'Ação comprada. Agora venda para concluir a tarefa.'
+    );
+
+}
+
+
+/* =========================================================
+   VENDER AÇÃO
+========================================================= */
+
+function sellStock() {
+
+    if (!selectedStock || !purchaseCompleted) {
+        return;
+    }
+
+
+    /*
+       Mostra processamento
+    */
+
+    document.getElementById('processingModal')
+        .style.display = 'flex';
+
+    document.getElementById('processingTitle')
+        .innerText = 'Vendendo ações...';
+
+    document.getElementById('processingDescription')
+        .innerText =
+        'A processar a conclusão da sua tarefa diária.';
+
+
+    /*
+       Mantemos a rota existente.
+       Não foi criada nenhuma rota nova.
+    */
+
+    fetch("{% url 'process_task' %}", {
+
+        method: 'POST',
+
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': '{{ csrf_token }}'
+        }
+
+    })
+
+    .then(function(response) {
+        return response.json();
+    })
+
+    .then(function(data) {
+
+        setTimeout(function() {
+
+            document.getElementById('processingModal')
+                .style.display = 'none';
+
+
+            if (data.success) {
+
+                document.getElementById('successMessage')
+                    .innerText =
+                    'A venda de ' +
+                    selectedStock.name +
+                    ' foi concluída. O valor da sua tarefa diária foi processado com sucesso.';
+
+                document.getElementById('successModal')
+                    .classList.add('show');
+
+            } else {
+
+                alert(
+                    data.message ||
+                    'Não foi possível concluir a tarefa.'
+                );
+
+            }
+
+        }, 1200);
+
+    })
+
+    .catch(function(error) {
+
+        console.error(
+            'Erro ao processar tarefa:',
+            error
+        );
+
+        setTimeout(function() {
+
+            document.getElementById('processingModal')
+                .style.display = 'none';
+
+            alert(
+                'Ocorreu um erro ao processar a tarefa. Tente novamente.'
+            );
+
+        }, 1200);
+
+    });
+
+}
+
+
+/* =========================================================
+   FECHAR SUCESSO
+========================================================= */
+
+function closeSuccess() {
+
+    document.getElementById('successModal')
+        .classList.remove('show');
+
+    location.reload();
+
+}
+
+
+/* =========================================================
+   MENSAGEM TEMPORÁRIA
+========================================================= */
+
+function showTemporaryMessage(message) {
+
+    const existing =
+        document.getElementById('temporaryTaskMessage');
+
+    if (existing) {
+        existing.remove();
+    }
+
+
+    const messageBox =
+        document.createElement('div');
+
+    messageBox.id =
+        'temporaryTaskMessage';
+
+    messageBox.innerHTML =
+        '<i class="fas fa-circle-check"></i>' +
+        '<span>' + message + '</span>';
+
+
+    messageBox.style.position = 'fixed';
+    messageBox.style.left = '50%';
+    messageBox.style.bottom = '78px';
+    messageBox.style.transform =
+        'translateX(-50%)';
+
+    messageBox.style.width =
+        'calc(100% - 30px)';
+
+    messageBox.style.maxWidth =
+        '470px';
+
+    messageBox.style.padding =
+        '12px 15px';
+
+    messageBox.style.borderRadius =
+        '14px';
+
+    messageBox.style.background =
+        '#15364d';
+
+    messageBox.style.color =
+        '#ffffff';
+
+    messageBox.style.display =
+        'flex';
+
+    messageBox.style.alignItems =
+        'center';
+
+    messageBox.style.gap =
+        '9px';
+
+    messageBox.style.fontSize =
+        '10px';
+
+    messageBox.style.fontWeight =
+        '700';
+
+    messageBox.style.zIndex =
+        '5000';
+
+    messageBox.style.boxShadow =
+        '0 10px 30px rgba(0,0,0,.18)';
+
+    document.body.appendChild(messageBox);
+
+
+    setTimeout(function() {
+
+        messageBox.style.opacity =
+            '0';
+
+        messageBox.style.transition =
+            '.3s';
+
+        setTimeout(function() {
+
+            messageBox.remove();
+
+        }, 300);
+
+    }, 2600);
+
+}
+
+</script>
+
+{% endblock %}

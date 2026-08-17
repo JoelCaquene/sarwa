@@ -1,0 +1,1450 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Função do agente{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+      rel="stylesheet">
+
+<style>
+
+:root {
+    --primary: #19c875;
+    --primary-dark: #0da45d;
+    --primary-soft: #eafaf2;
+
+    --gold: #d6a86a;
+    --gold-dark: #b98442;
+    --gold-soft: #fff7ea;
+
+    --dark: #17212b;
+    --dark-soft: #34414d;
+    --muted: #7b8794;
+
+    --white: #ffffff;
+    --bg: #f5f8f7;
+    --border: #e9efec;
+
+    --shadow: 0 10px 30px rgba(25, 40, 35, 0.07);
+    --shadow-hover: 0 16px 35px rgba(25, 40, 35, 0.12);
+}
+
+/* =========================
+   BASE
+========================= */
+
+body {
+    margin: 0;
+    padding: 0;
+    padding-bottom: 90px;
+    background:
+        radial-gradient(circle at 10% 0%, rgba(25, 200, 117, 0.10), transparent 28%),
+        radial-gradient(circle at 100% 20%, rgba(214, 168, 106, 0.09), transparent 25%),
+        var(--bg) !important;
+
+    color: var(--dark);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.top-navbar {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.back-button {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255,255,255,0.9);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    color: var(--dark);
+    text-decoration: none;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+    transition: 0.2s;
+}
+
+.back-button:active {
+    transform: scale(0.94);
+}
+
+.page-title {
+    flex: 1;
+    text-align: center;
+
+    margin: 0;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+
+    color: var(--dark);
+}
+
+.lang-select {
+    height: 36px;
+    padding: 0 9px;
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    background: rgba(255,255,255,0.95);
+
+    color: var(--dark);
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+
+    outline: none;
+}
+
+/* =========================
+   INTRO
+========================= */
+
+.page-intro {
+    margin: 3px 0 18px;
+}
+
+.page-intro h2 {
+    margin: 0;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+
+    letter-spacing: -0.5px;
+}
+
+.page-intro p {
+    margin: 5px 0 0;
+
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* =========================
+   ACTION CARDS
+========================= */
+
+.action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+
+    margin-bottom: 22px;
+}
+
+.action-card {
+    position: relative;
+
+    min-height: 105px;
+    padding: 16px;
+
+    border-radius: 19px;
+
+    color: white;
+    text-decoration: none;
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+.action-card:active {
+    transform: scale(.97);
+}
+
+.action-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 90px;
+    height: 90px;
+
+    right: -30px;
+    top: -30px;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.13);
+}
+
+.action-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 55px;
+    height: 55px;
+
+    right: -12px;
+    bottom: -22px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255,255,255,.15);
+}
+
+.action-card.recharge {
+    background:
+        linear-gradient(135deg,
+        #19c875 0%,
+        #0ca45c 100%);
+}
+
+.action-card.reward {
+    background:
+        linear-gradient(135deg,
+        #d9ad72 0%,
+        #b77c3b 100%);
+}
+
+.action-icon {
+    position: relative;
+    z-index: 2;
+
+    width: 39px;
+    height: 39px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: rgba(255,255,255,.17);
+
+    font-size: 17px;
+
+    margin-bottom: 12px;
+}
+
+.action-title {
+    position: relative;
+    z-index: 2;
+
+    display: block;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.action-subtitle {
+    position: relative;
+    z-index: 2;
+
+    display: block;
+
+    margin-top: 3px;
+
+    font-size: 9px;
+    opacity: .82;
+}
+
+/* =========================
+   SECTION HEADER
+========================= */
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin: 4px 0 11px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.section-title-icon {
+    width: 28px;
+    height: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    background: var(--gold-soft);
+    color: var(--gold-dark);
+
+    font-size: 12px;
+}
+
+.section-count {
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+
+    font-size: 9px;
+    font-weight: 800;
+}
+
+/* =========================
+   VIP LIST
+========================= */
+
+.vip-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+/* =========================
+   VIP CARD
+========================= */
+
+.vip-card {
+    position: relative;
+
+    background: rgba(255,255,255,.96);
+
+    border: 1px solid var(--border);
+
+    border-radius: 19px;
+
+    padding: 14px;
+
+    box-shadow: var(--shadow);
+
+    overflow: hidden;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+.vip-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.vip-card.active {
+    border: 1.5px solid rgba(25, 200, 117, .45);
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff 0%,
+            #f5fff9 100%
+        );
+}
+
+.vip-card.active::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 4px;
+
+    background: linear-gradient(
+        180deg,
+        var(--primary),
+        var(--primary-dark)
+    );
+}
+
+/* =========================
+   VIP TOP
+========================= */
+
+.vip-top {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    margin-bottom: 12px;
+}
+
+.vip-icon {
+    position: relative;
+
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff8ed,
+            #f2dfc5
+        );
+
+    border: 1px solid #ecd7b9;
+
+    color: var(--gold-dark);
+
+    box-shadow:
+        0 5px 14px rgba(185, 132, 66, .13);
+}
+
+.vip-icon i {
+    font-size: 21px;
+}
+
+.vip-icon .crown {
+    position: absolute;
+
+    top: 8px;
+    right: 7px;
+
+    font-size: 8px;
+
+    color: #e5b55f;
+}
+
+.vip-title-area {
+    min-width: 0;
+    flex: 1;
+}
+
+.vip-name-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    min-width: 0;
+}
+
+.vip-name {
+    margin: 0;
+
+    color: var(--dark);
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.active-label {
+    flex-shrink: 0;
+
+    padding: 3px 7px;
+
+    border-radius: 20px;
+
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+
+    font-size: 7px;
+    font-weight: 800;
+}
+
+.vip-rating {
+    display: flex;
+    gap: 2px;
+
+    margin-top: 4px;
+
+    color: #e0ae5c;
+
+    font-size: 8px;
+}
+
+.vip-description {
+    margin: 3px 0 0;
+
+    color: var(--muted);
+
+    font-size: 9px;
+}
+
+/* =========================
+   VIP DATA
+========================= */
+
+.vip-data-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+}
+
+.data-box {
+    min-width: 0;
+
+    padding: 9px 10px;
+
+    border-radius: 11px;
+
+    background: #f7faf9;
+
+    border: 1px solid #edf2ef;
+}
+
+.data-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    margin-bottom: 3px;
+
+    color: var(--muted);
+
+    font-size: 8px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.data-label i {
+    color: var(--primary-dark);
+    font-size: 8px;
+}
+
+.data-value {
+    display: block;
+
+    color: var(--dark);
+
+    font-size: 10.5px;
+    font-weight: 800;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.data-value.green {
+    color: var(--primary-dark);
+}
+
+.data-value.gold {
+    color: var(--gold-dark);
+}
+
+/* =========================
+   VIP BOTTOM
+========================= */
+
+.vip-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-top: 11px;
+    padding-top: 10px;
+
+    border-top: 1px solid #edf1ef;
+}
+
+.vip-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    color: var(--muted);
+
+    font-size: 8.5px;
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #bfc8c4;
+}
+
+.status-dot.active {
+    background: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(25,200,117,.10);
+}
+
+.vip-action {
+    border: none;
+
+    padding: 8px 13px;
+
+    border-radius: 10px;
+
+    font-family: 'Inter', sans-serif;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.vip-action.activate {
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--primary-dark)
+        );
+
+    box-shadow:
+        0 5px 12px rgba(25,200,117,.20);
+}
+
+.vip-action.owned {
+    background: #eef2f0;
+    color: #84918c;
+
+    cursor: default;
+}
+
+.vip-action:active {
+    transform: scale(.96);
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.empty-state {
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background: rgba(255,255,255,.85);
+
+    border: 1px solid var(--border);
+
+    border-radius: 19px;
+
+    box-shadow: var(--shadow);
+}
+
+.empty-icon {
+    width: 52px;
+    height: 52px;
+
+    margin: 0 auto 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 16px;
+
+    background: var(--primary-soft);
+    color: var(--primary);
+
+    font-size: 20px;
+}
+
+.empty-state h3 {
+    margin: 0;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.empty-state p {
+    margin: 5px 0 0;
+
+    color: var(--muted);
+
+    font-size: 10px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 370px) {
+
+    .container {
+        padding-left: 11px;
+        padding-right: 11px;
+    }
+
+    .action-grid {
+        gap: 8px;
+    }
+
+    .action-card {
+        padding: 13px;
+        min-height: 98px;
+    }
+
+    .vip-card {
+        padding: 12px;
+    }
+
+    .vip-data-grid {
+        gap: 5px;
+    }
+
+    .data-box {
+        padding: 8px;
+    }
+
+    .data-value {
+        font-size: 9.5px;
+    }
+}
+
+</style>
+
+
+<div class="container">
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <div class="top-navbar">
+
+        <a href="{% url 'menu' %}" class="back-button">
+            <i class="fas fa-chevron-left"></i>
+        </a>
+
+        <h1 class="page-title" data-i18n="nav_title">
+            Função do Agente
+        </h1>
+
+        <select id="jsLangSelect" class="lang-select">
+            <option value="pt">PT</option>
+            <option value="en">EN</option>
+            <option value="zh">ZH</option>
+        </select>
+
+    </div>
+
+
+    <!-- =========================
+         INTRO
+    ========================== -->
+
+    <div class="page-intro">
+
+        <h2 data-i18n="vip_title">
+            Níveis VIP
+        </h2>
+
+        <p data-i18n="vip_description">
+            Consulte os níveis disponíveis e acompanhe as condições de cada nível.
+        </p>
+
+    </div>
+
+
+    <!-- =========================
+         ACTION CARDS
+         APENAS RECARREGAR + RECOMPENSAS
+    ========================== -->
+
+    <div class="action-grid">
+
+        <a href="{% url 'deposito' %}"
+           class="action-card recharge">
+
+            <div class="action-icon">
+                <i class="fas fa-wallet"></i>
+            </div>
+
+            <span class="action-title"
+                  data-i18n="btn_deposit">
+                Recarregar
+            </span>
+
+            <span class="action-subtitle"
+                  data-i18n="deposit_subtitle">
+                Adicione saldo à sua conta
+            </span>
+
+        </a>
+
+
+        <a href="{% url 'equipa' %}"
+           class="action-card reward">
+
+            <div class="action-icon">
+                <i class="fas fa-gift"></i>
+            </div>
+
+            <span class="action-title"
+                  data-i18n="btn_rewards">
+                Recompensas
+            </span>
+
+            <span class="action-subtitle"
+                  data-i18n="reward_subtitle">
+                Recompensas de convite
+            </span>
+
+        </a>
+
+    </div>
+
+
+    <!-- =========================
+         VIP SECTION HEADER
+    ========================== -->
+
+    <div class="section-header">
+
+        <div class="section-title">
+
+            <div class="section-title-icon">
+                <i class="fas fa-crown"></i>
+            </div>
+
+            <span data-i18n="available_levels">
+                Níveis disponíveis
+            </span>
+
+        </div>
+
+        <div class="section-count">
+            {{ levels|length }} VIP
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         VIP CARDS
+    ========================== -->
+
+    <div class="vip-list">
+
+        {% for level in levels %}
+
+        <div class="vip-card
+                    {% if level.id in user_levels %}
+                        active
+                    {% endif %}">
+
+            <!-- TOP -->
+            <div class="vip-top">
+
+                <div class="vip-icon">
+
+                    <i class="fas fa-shield-halved"></i>
+
+                    <i class="fas fa-crown crown"></i>
+
+                </div>
+
+
+                <div class="vip-title-area">
+
+                    <div class="vip-name-row">
+
+                        <h3 class="vip-name">
+                            {{ level.name }}
+                        </h3>
+
+                        {% if level.id in user_levels %}
+
+                        <span class="active-label"
+                              data-i18n="active">
+                            ATIVO
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="vip-rating">
+
+                        <i class="fas fa-star"></i>
+
+                        {% if forloop.counter > 1 %}
+                            <i class="fas fa-star"></i>
+                        {% endif %}
+
+                        {% if forloop.counter > 2 %}
+                            <i class="fas fa-star"></i>
+                        {% endif %}
+
+                        {% if forloop.counter > 3 %}
+                            <i class="fas fa-star"></i>
+                        {% endif %}
+
+                        {% if forloop.counter > 4 %}
+                            <i class="fas fa-star"></i>
+                        {% endif %}
+
+                    </div>
+
+
+                    <p class="vip-description"
+                       data-i18n="level_info">
+                        Informações do nível
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- DADOS DO VIP -->
+            <div class="vip-data-grid">
+
+                <!-- DEPÓSITO -->
+                <div class="data-box">
+
+                    <div class="data-label">
+
+                        <i class="fas fa-wallet"></i>
+
+                        <span data-i18n="row_deposit">
+                            Depósito
+                        </span>
+
+                    </div>
+
+                    <span class="data-value gold">
+                        {{ level.deposit_value }} Kz
+                    </span>
+
+                </div>
+
+
+                <!-- DIÁRIO -->
+                <div class="data-box">
+
+                    <div class="data-label">
+
+                        <i class="fas fa-chart-line"></i>
+
+                        <span data-i18n="row_daily">
+                            Ganho diário
+                        </span>
+
+                    </div>
+
+                    <span class="data-value green">
+                        + {{ level.daily_gain }} Kz
+                    </span>
+
+                </div>
+
+
+                <!-- CICLO -->
+                <div class="data-box">
+
+                    <div class="data-label">
+
+                        <i class="fas fa-calendar-days"></i>
+
+                        <span data-i18n="row_cycle">
+                            Ciclo
+                        </span>
+
+                    </div>
+
+                    <span class="data-value">
+                        {{ level.cycle|default:365 }}
+                        <span data-i18n="word_days">Dias</span>
+                    </span>
+
+                </div>
+
+
+                <!-- MENSAL -->
+                <div class="data-box">
+
+                    <div class="data-label">
+
+                        <i class="fas fa-calendar-week"></i>
+
+                        <span data-i18n="row_monthly">
+                            Mensal
+                        </span>
+
+                    </div>
+
+                    <span class="data-value green">
+                        + {{ level.monthly_gain }} Kz
+                    </span>
+
+                </div>
+
+
+                <!-- ANUAL -->
+                <div class="data-box">
+
+                    <div class="data-label">
+
+                        <i class="fas fa-chart-column"></i>
+
+                        <span data-i18n="row_yearly">
+                            Anual
+                        </span>
+
+                    </div>
+
+                    <span class="data-value green">
+                        + {{ level.yearly_gain }} Kz
+                    </span>
+
+                </div>
+
+
+                <!-- NÍVEL -->
+                <div class="data-box">
+
+                    <div class="data-label">
+
+                        <i class="fas fa-layer-group"></i>
+
+                        <span data-i18n="row_level">
+                            Nível
+                        </span>
+
+                    </div>
+
+                    <span class="data-value">
+                        #{{ forloop.counter }}
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOTTOM -->
+            <div class="vip-bottom">
+
+                <div class="vip-status">
+
+                    {% if level.id in user_levels %}
+
+                        <span class="status-dot active"></span>
+
+                        <span data-i18n="status_active">
+                            Nível atualmente ativo
+                        </span>
+
+                    {% else %}
+
+                        <span class="status-dot"></span>
+
+                        <span data-i18n="status_available">
+                            Disponível para ativação
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                {% if level.id in user_levels %}
+
+                    <button class="vip-action owned"
+                            disabled
+                            data-i18n="btn_active">
+                        PLANO ATIVO
+                    </button>
+
+                {% else %}
+
+                    <form method="post"
+                          action="{% url 'nivel' %}"
+                          style="margin:0;">
+
+                        {% csrf_token %}
+
+                        <input type="hidden"
+                               name="level_id"
+                               value="{{ level.id }}">
+
+                        <button type="submit"
+                                class="vip-action activate"
+                                data-i18n="btn_buy">
+
+                            <i class="fas fa-bolt"></i>
+                            Ativar nível
+
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                <i class="fas fa-crown"></i>
+            </div>
+
+            <h3 data-i18n="empty_title">
+                Nenhum nível disponível
+            </h3>
+
+            <p data-i18n="empty_description">
+                Não existem níveis disponíveis neste momento.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   TRADUÇÕES
+========================================================= */
+
+const translations = {
+
+    pt: {
+
+        nav_title: "Função do Agente",
+
+        vip_title: "Níveis VIP",
+
+        vip_description:
+            "Consulte os níveis disponíveis e acompanhe as condições de cada nível.",
+
+        available_levels:
+            "Níveis disponíveis",
+
+        level_info:
+            "Informações do nível",
+
+        btn_deposit:
+            "Recarregar",
+
+        deposit_subtitle:
+            "Adicione saldo à sua conta",
+
+        btn_rewards:
+            "Recompensas",
+
+        reward_subtitle:
+            "Recompensas de convite",
+
+        row_deposit:
+            "Depósito",
+
+        row_daily:
+            "Ganho diário",
+
+        row_cycle:
+            "Ciclo",
+
+        row_monthly:
+            "Mensal",
+
+        row_yearly:
+            "Anual",
+
+        row_level:
+            "Nível",
+
+        word_days:
+            "Dias",
+
+        active:
+            "ATIVO",
+
+        status_active:
+            "Nível atualmente ativo",
+
+        status_available:
+            "Disponível para ativação",
+
+        btn_active:
+            "PLANO ATIVO",
+
+        btn_buy:
+            "ATIVAR NÍVEL",
+
+        empty_title:
+            "Nenhum nível disponível",
+
+        empty_description:
+            "Não existem níveis disponíveis neste momento."
+
+    },
+
+
+    en: {
+
+        nav_title: "Breeding Function",
+
+        vip_title: "VIP Levels",
+
+        vip_description:
+            "View available levels and their conditions.",
+
+        available_levels:
+            "Available levels",
+
+        level_info:
+            "Level information",
+
+        btn_deposit:
+            "Recharge",
+
+        deposit_subtitle:
+            "Add balance to your account",
+
+        btn_rewards:
+            "Rewards",
+
+        reward_subtitle:
+            "Invite rewards",
+
+        row_deposit:
+            "Deposit",
+
+        row_daily:
+            "Daily profit",
+
+        row_cycle:
+            "Cycle",
+
+        row_monthly:
+            "Monthly",
+
+        row_yearly:
+            "Yearly",
+
+        row_level:
+            "Level",
+
+        word_days:
+            "Days",
+
+        active:
+            "ACTIVE",
+
+        status_active:
+            "Currently active level",
+
+        status_available:
+            "Available for activation",
+
+        btn_active:
+            "ACTIVE PLAN",
+
+        btn_buy:
+            "ACTIVATE LEVEL",
+
+        empty_title:
+            "No levels available",
+
+        empty_description:
+            "There are currently no available levels."
+
+    },
+
+
+    zh: {
+
+        nav_title: "养殖功能",
+
+        vip_title: "VIP等级",
+
+        vip_description:
+            "查看可用等级及其相关条件。",
+
+        available_levels:
+            "可用等级",
+
+        level_info:
+            "等级信息",
+
+        btn_deposit:
+            "充值",
+
+        deposit_subtitle:
+            "为您的账户添加余额",
+
+        btn_rewards:
+            "奖励",
+
+        reward_subtitle:
+            "邀请奖励",
+
+        row_deposit:
+            "存款",
+
+        row_daily:
+            "每日收益",
+
+        row_cycle:
+            "周期",
+
+        row_monthly:
+            "每月",
+
+        row_yearly:
+            "年度",
+
+        row_level:
+            "等级",
+
+        word_days:
+            "天",
+
+        active:
+            "已激活",
+
+        status_active:
+            "当前激活等级",
+
+        status_available:
+            "可激活等级",
+
+        btn_active:
+            "已激活",
+
+        btn_buy:
+            "激活等级",
+
+        empty_title:
+            "暂无可用等级",
+
+        empty_description:
+            "目前没有可用等级。"
+
+    }
+
+};
+
+
+/* =========================================================
+   IDIOMA
+========================================================= */
+
+let currentLang = 'pt';
+
+
+function changeLanguage(lang) {
+
+    currentLang = lang;
+
+    document
+        .querySelectorAll('[data-i18n]')
+        .forEach(element => {
+
+            const key = element.getAttribute('data-i18n');
+
+            if (
+                translations[lang] &&
+                translations[lang][key]
+            ) {
+
+                element.innerText =
+                    translations[lang][key];
+
+            }
+
+        });
+
+}
+
+
+const langSelect =
+    document.getElementById('jsLangSelect');
+
+
+if (langSelect) {
+
+    langSelect.addEventListener(
+        'change',
+        function() {
+
+            changeLanguage(this.value);
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   IDIOMA INICIAL
+========================================================= */
+
+changeLanguage('pt');
+
+</script>
+
+{% endblock %}

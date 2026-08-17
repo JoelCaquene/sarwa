@@ -1,0 +1,1532 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Depósito - sarwa{% endblock %}
+
+{% block content %}
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+
+    :root {
+        --bg: #ffffff;
+        --card-bg: #ffffff;
+        --card-border: #e5e7eb;
+        --tech-blue: #2563eb;
+        --neon-cyan: #0891b2;
+        --gold: #d97706;
+        --text-main: #111827;
+        --text-light: #1f2937;
+        --text-dim: #6b7280;
+        --success: #10b981;
+        --soft-blue: #eff6ff;
+        --soft-cyan: #ecfeff;
+    }
+
+    html,
+    body {
+        background: #ffffff !important;
+        color: var(--text-main) !important;
+        font-family: 'Inter', sans-serif;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        width: 100%;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    /* CONTAINER PRINCIPAL */
+    .casino-blue-bg {
+        width: 100%;
+        min-height: 100vh;
+        background: #ffffff !important;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Removidos brilhos escuros para manter fundo totalmente branco */
+    .bg-glow-1,
+    .bg-glow-2 {
+        display: none !important;
+    }
+
+    .main-container {
+        width: 100%;
+        max-width: 440px;
+        margin: 0 auto;
+        padding: 0 15px 40px 15px;
+        box-sizing: border-box;
+        z-index: 2;
+    }
+
+    /* HEADER */
+    .brand-header {
+        padding: 25px 0 15px 0;
+        text-align: center;
+    }
+
+    .brand-logo {
+        font-weight: 900;
+        font-size: 32px;
+        color: #111827;
+        margin: 0;
+        letter-spacing: -1px;
+    }
+
+    .brand-subtitle {
+        font-size: 9px;
+        letter-spacing: 2px;
+        color: var(--neon-cyan);
+        font-weight: 800;
+        margin: 4px 0 0 0;
+    }
+
+    /* STEPPER */
+    .stepper-bar {
+        display: flex;
+        padding: 15px;
+        justify-content: space-between;
+        background: #ffffff;
+        border: 1px solid var(--card-border);
+        border-radius: 16px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+    }
+
+    .step-item {
+        font-size: 10px;
+        text-align: center;
+        color: var(--text-dim);
+        font-weight: 700;
+        flex: 1;
+    }
+
+    .step-item.active {
+        color: var(--text-main);
+    }
+
+    /* ÍCONES PERSONALIZADOS */
+    .custom-icon {
+        width: 22px;
+        height: 22px;
+        display: block;
+        margin: 0 auto 6px auto;
+        color: var(--text-dim);
+    }
+
+    .step-item.active .custom-icon {
+        color: var(--neon-cyan);
+    }
+
+    .custom-icon svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    /* CARDS */
+    .card-ui {
+        background: #ffffff;
+        border: 1px solid var(--card-border);
+        border-radius: 20px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .balance-label {
+        font-size: 11px;
+        color: var(--text-dim);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .balance-value {
+        font-size: 26px;
+        font-weight: 900;
+        color: var(--text-main);
+        margin-top: 4px;
+        line-height: 1.15;
+    }
+
+    /* SISTEMA DE VALORES AOA + BRL */
+    .money-main {
+        display: block;
+        color: var(--text-main);
+        font-weight: 900;
+    }
+
+    .money-secondary {
+        display: block;
+        color: var(--neon-cyan);
+        font-size: 12px;
+        font-weight: 700;
+        margin-top: 4px;
+    }
+
+    .money-secondary::before {
+        content: "≈ ";
+    }
+
+    .balance-value .money-secondary {
+        font-size: 13px;
+        margin-top: 6px;
+    }
+
+    /* INPUTS */
+    .input-label {
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        display: block;
+        color: var(--text-light);
+    }
+
+    .amount-input-wrapper {
+        background: #f8fafc;
+        border: 2px solid var(--card-border);
+        border-radius: 16px;
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .amount-input-wrapper:focus-within {
+        border-color: var(--tech-blue);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+    }
+
+    .amount-input-wrapper input {
+        background: transparent;
+        border: none;
+        outline: none;
+        color: var(--text-main);
+        font-size: 24px;
+        font-weight: 900;
+        width: 100%;
+    }
+
+    .amount-input-wrapper input::placeholder {
+        color: #9ca3af;
+    }
+
+    .kz-tag {
+        color: var(--neon-cyan);
+        font-weight: 900;
+        margin-left: 10px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    /* PREVISUALIZAÇÃO DO INPUT */
+    .input-conversion {
+        margin-top: 8px;
+        padding-left: 4px;
+    }
+
+    .input-conversion .money-secondary {
+        font-size: 13px;
+    }
+
+    /* GRID VALORES PREDEFINIDOS */
+    .values-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .val-btn {
+        background: #ffffff;
+        border: 1px solid var(--card-border);
+        padding: 12px 5px;
+        border-radius: 12px;
+        color: var(--text-main);
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        transition: 0.2s;
+        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .val-btn .val-aoa {
+        display: block;
+        font-size: 13px;
+        font-weight: 900;
+    }
+
+    .val-btn .val-brl {
+        display: block;
+        font-size: 10px;
+        color: var(--neon-cyan);
+        margin-top: 4px;
+        font-weight: 700;
+    }
+
+    .val-btn.active {
+        background: var(--tech-blue);
+        color: #ffffff;
+        border-color: var(--tech-blue);
+        box-shadow: 0 5px 15px rgba(37, 99, 235, 0.25);
+    }
+
+    .val-btn.active .val-brl {
+        color: #ffffff;
+    }
+
+    /* MÉTODOS DE SELEÇÃO */
+    .method-card {
+        background: #ffffff;
+        border: 1px solid var(--card-border);
+        border-radius: 18px;
+        padding: 16px;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        cursor: pointer;
+        transition: 0.2s;
+        box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .method-card.active {
+        border-color: var(--neon-cyan);
+        background: var(--soft-cyan);
+        border-width: 2px;
+    }
+
+    .method-card .icon-area {
+        width: 42px;
+        height: 42px;
+        background: #f1f5f9;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .method-card.active .icon-area {
+        background: #ffffff;
+    }
+
+    .method-card .custom-icon {
+        width: 21px;
+        height: 21px;
+        margin: 0;
+        color: var(--neon-cyan);
+    }
+
+    .method-card-title {
+        font-weight: 800;
+        font-size: 15px;
+        color: var(--text-main);
+    }
+
+    .method-card-description {
+        font-size: 11px;
+        color: var(--text-dim);
+        margin-top: 2px;
+    }
+
+    /* DETALHES PAGAMENTO INTERNO */
+    .payment-details {
+        display: none;
+        margin-top: 20px;
+    }
+
+    .copy-panel {
+        background: #f8fafc;
+        padding: 12px;
+        border-radius: 12px;
+        margin-top: 6px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid var(--card-border);
+    }
+
+    .copy-text {
+        font-size: 13px;
+        color: var(--text-main);
+        word-break: break-all;
+        margin-right: 10px;
+        font-family: monospace;
+        font-weight: 600;
+    }
+
+    .btn-copy {
+        background: var(--tech-blue);
+        border: none;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 800;
+        cursor: pointer;
+        color: #fff;
+        transition: opacity 0.2s;
+        flex-shrink: 0;
+    }
+
+    .btn-copy:active {
+        opacity: 0.8;
+    }
+
+    /* BOTÕES GERAIS */
+    .btn-glow {
+        width: 100%;
+        padding: 16px;
+        border-radius: 16px;
+        border: none;
+        background: var(--tech-blue);
+        color: white;
+        font-weight: 800;
+        font-size: 15px;
+        text-transform: uppercase;
+        cursor: pointer;
+        box-shadow: 0 6px 20px rgba(37, 99, 235, 0.2);
+        margin-top: 20px;
+        box-sizing: border-box;
+    }
+
+    .btn-glow:disabled {
+        background: #e5e7eb;
+        color: #9ca3af;
+        box-shadow: none;
+        cursor: not-allowed;
+        border: 1px solid #e5e7eb;
+    }
+
+    /* SEÇÃO COMPROVATIVO */
+    .upload-box {
+        border: 2px dashed var(--card-border);
+        padding: 30px 20px;
+        text-align: center;
+        border-radius: 20px;
+        margin-top: 12px;
+        background: #f8fafc;
+    }
+
+    .upload-box .custom-icon {
+        width: 34px;
+        height: 34px;
+        color: var(--neon-cyan);
+        margin-bottom: 10px;
+    }
+
+    /* SUCESSO SCREEN */
+    .prosperity-msg {
+        text-align: center;
+        padding: 40px 10px;
+    }
+
+    .success-icon {
+        width: 64px;
+        height: 64px;
+        color: var(--success);
+        margin: 0 auto 20px auto;
+    }
+
+    .success-icon svg {
+        width: 100%;
+        height: 100%;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 380px) {
+        .main-container {
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+
+        .values-grid {
+            gap: 7px;
+        }
+
+        .val-btn {
+            padding-left: 3px;
+            padding-right: 3px;
+        }
+    }
+</style>
+
+<div class="casino-blue-bg">
+
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <div class="main-container">
+
+        <header class="brand-header">
+            <h1 class="brand-logo">sarwa</h1>
+            <p class="brand-subtitle">FINANCE TECH GLOBAL</p>
+        </header>
+
+        {% if deposit_success %}
+
+            <div class="prosperity-msg">
+
+                <div class="success-icon">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M8 12.5l2.5 2.5L16.5 9"></path>
+                    </svg>
+                </div>
+
+                <h2 style="font-weight: 900; margin: 0 0 10px 0; color:#111827;">
+                    Solicitação Enviada!
+                </h2>
+
+                <p style="color: var(--text-dim); font-size: 14px; line-height: 1.5; margin-bottom: 30px;">
+                    Aguarde a validação da nossa equipa financeira. Em breves instantes o saldo estará disponível na sua conta.
+                </p>
+
+                <a href="{% url 'menu' %}"
+                   class="btn-glow"
+                   style="display:block; text-decoration:none; text-align:center; box-sizing:border-box;">
+                    Voltar ao Início
+                </a>
+
+            </div>
+
+        {% else %}
+
+            <div class="stepper-bar">
+
+                <div class="step-item active" id="step-i-1">
+
+                    <span class="custom-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                            <path d="M7 9h10"></path>
+                            <path d="M7 13h4"></path>
+                        </svg>
+                    </span>
+
+                    QUANTIA
+                </div>
+
+                <div class="step-item" id="step-i-2">
+
+                    <span class="custom-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                            <path d="M3 10h18"></path>
+                            <path d="M7 15h3"></path>
+                        </svg>
+                    </span>
+
+                    CANAL
+                </div>
+
+                <div class="step-item" id="step-i-3">
+
+                    <span class="custom-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M6 3h9l4 4v14H6z"></path>
+                            <path d="M15 3v5h5"></path>
+                            <path d="M9 13h6"></path>
+                            <path d="M9 17h6"></path>
+                        </svg>
+                    </span>
+
+                    CONFIRMAR
+                </div>
+
+            </div>
+
+            <form id="deposit-form" method="post" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <!--
+                    IMPORTANTE:
+                    O backend continua recebendo o valor em AOA.
+                    A conversão para BRL é apenas para EXIBIÇÃO.
+                -->
+                <input type="hidden" name="amount" id="final_amount_kz">
+                <input type="hidden" name="payment_method" id="id_payment_method">
+
+                <!-- ========================= -->
+                <!-- ETAPA 1 -->
+                <!-- ========================= -->
+
+                <div id="step-1">
+
+                    <div class="card-ui">
+
+                        <span class="balance-label">
+                            Seu Saldo em Carteira
+                        </span>
+
+                        <div class="balance-value">
+
+                            <span class="money-main">
+                                {{ user.available_balance|default:"0.00" }} AOA
+                            </span>
+
+                            <span class="money-secondary"
+                                  data-aoa="{{ user.available_balance|default:'0' }}">
+                                0,00 BRL
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div>
+
+                        <label class="input-label">
+                            Quanto deseja carregar?
+                        </label>
+
+                        <div class="amount-input-wrapper">
+
+                            <input
+                                type="number"
+                                id="kz-input"
+                                placeholder="0"
+                                step="1"
+                                inputmode="numeric"
+                            >
+
+                            <span class="kz-tag">
+                                AOA
+                            </span>
+
+                        </div>
+
+                        <!-- Conversão em tempo real -->
+                        <div class="input-conversion">
+
+                            <span class="money-secondary" id="input-brl">
+                                0,00 BRL
+                            </span>
+
+                        </div>
+
+                        <div class="values-grid">
+
+                            {% for val in level_deposits_list %}
+
+                                <button
+                                    type="button"
+                                    class="val-btn"
+                                    data-val="{{ val }}"
+                                >
+
+                                    <span class="val-aoa">
+                                        {{ val }} 
+                                    </span>
+
+                                    <span
+                                        class="val-brl"
+                                        data-aoa="{{ val }}"
+                                    >
+                                        0,00 BRL
+                                    </span>
+
+                                </button>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn-glow"
+                        id="go-to-2"
+                        disabled
+                    >
+                        Avançar
+                    </button>
+
+                </div>
+
+                <!-- ========================= -->
+                <!-- ETAPA 2 -->
+                <!-- ========================= -->
+
+                <div id="step-2" style="display: none;">
+
+                    <div>
+
+                        <label class="input-label">
+                            Selecione o Canal de Depósito
+                        </label>
+
+                        {% if pix_accounts %}
+
+                        <div class="method-card" data-method="pix">
+
+                            <div class="icon-area">
+
+                                <span class="custom-icon">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M3 21h18"></path>
+                                        <path d="M5 21V10"></path>
+                                        <path d="M9 21V10"></path>
+                                        <path d="M15 21V10"></path>
+                                        <path d="M19 21V10"></path>
+                                        <path d="M3 10l9-6 9 6"></path>
+                                    </svg>
+                                </span>
+
+                            </div>
+
+                            <div>
+
+                                <div class="method-card-title">
+                                    Transferência Bancária
+                                </div>
+
+                                <div class="method-card-description">
+                                    Depósito via IBAN / Multicaixa
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        {% endif %}
+
+
+                        {% if usdt_wallets %}
+
+                        <div class="method-card" data-method="usdt">
+
+                            <div class="icon-area">
+
+                                <span class="custom-icon">
+                                    <svg viewBox="0 0 24 24">
+                                        <rect x="6" y="2.5" width="12" height="19" rx="2"></rect>
+                                        <path d="M9 5h6"></path>
+                                        <circle cx="12" cy="18" r="1"></circle>
+                                        <path d="M9 9h6"></path>
+                                    </svg>
+                                </span>
+
+                            </div>
+
+                            <div>
+
+                                <div class="method-card-title">
+                                    Carteiras Angolanas
+                                </div>
+
+                                <div class="method-card-description">
+                                    Unitel Money, Africamoney, etc.
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        {% endif %}
+
+
+                        <!-- ========================= -->
+                        <!-- PIX / BANCO -->
+                        <!-- ========================= -->
+
+                        <div id="pix-details" class="payment-details">
+
+                            <label
+                                class="input-label"
+                                style="color: var(--neon-cyan); margin-top: 15px;"
+                            >
+
+                                <span
+                                    class="custom-icon"
+                                    style="display:inline-block; width:18px; height:18px; vertical-align:middle; margin:0 5px 0 0;"
+                                >
+                                    <svg viewBox="0 0 24 24">
+                                        <circle cx="12" cy="12" r="9"></circle>
+                                        <path d="M12 10v6"></path>
+                                        <circle cx="12" cy="7" r=".5"></circle>
+                                    </svg>
+                                </span>
+
+                                Contas Disponíveis para Depósito
+
+                            </label>
+
+
+                            {% for bank in pix_accounts %}
+
+                            <div
+                                class="card-ui"
+                                style="
+                                    background:#ffffff;
+                                    margin-bottom:12px;
+                                    padding:15px;
+                                "
+                            >
+
+                                <div
+                                    style="
+                                        font-size:14px;
+                                        color:#111827;
+                                        font-weight:800;
+                                        border-bottom:1px solid var(--card-border);
+                                        padding-bottom:6px;
+                                        margin-bottom:8px;
+                                    "
+                                >
+                                    {{ bank.brand_name|default:"BANCO" }}
+                                </div>
+
+
+                                <div
+                                    style="
+                                        font-size:13px;
+                                        margin:4px 0;
+                                        color:var(--text-dim);
+                                    "
+                                >
+                                    Titular:
+                                    <strong style="color:#111827;">
+                                        {{ bank.account_holder_name }}
+                                    </strong>
+                                </div>
+
+
+                                <div
+                                    style="
+                                        font-size:12px;
+                                        color:var(--text-dim);
+                                        margin-top:8px;
+                                    "
+                                >
+                                    IBAN da Conta:
+                                </div>
+
+
+                                <div class="copy-panel">
+
+                                    <span
+                                        class="copy-text"
+                                        id="pix-key-{{ forloop.counter }}"
+                                    >
+                                        {{ bank.IBAN }}
+                                    </span>
+
+                                    <button
+                                        type="button"
+                                        class="btn-copy"
+                                        onclick="copyData('pix-key-{{ forloop.counter }}')"
+                                    >
+                                        COPIAR
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            {% endfor %}
+
+                        </div>
+
+
+                        <!-- ========================= -->
+                        <!-- CARTEIRAS -->
+                        <!-- ========================= -->
+
+                        <div id="usdt-details" class="payment-details">
+
+                            <label
+                                class="input-label"
+                                style="color:var(--neon-cyan); margin-top:15px;"
+                            >
+
+                                <span
+                                    class="custom-icon"
+                                    style="display:inline-block; width:18px; height:18px; vertical-align:middle; margin:0 5px 0 0;"
+                                >
+                                    <svg viewBox="0 0 24 24">
+                                        <rect x="5" y="3" width="14" height="18" rx="2"></rect>
+                                        <path d="M8 7h8"></path>
+                                        <path d="M8 11h8"></path>
+                                        <circle cx="12" cy="17" r="1"></circle>
+                                    </svg>
+                                </span>
+
+                                Contas de Carteiras Móveis
+
+                            </label>
+
+
+                            {% for wallet in usdt_wallets %}
+
+                            <div
+                                class="card-ui"
+                                style="
+                                    background:#ffffff;
+                                    margin-bottom:12px;
+                                    padding:15px;
+                                "
+                            >
+
+                                <div
+                                    style="
+                                        font-size:14px;
+                                        color:#111827;
+                                        font-weight:800;
+                                        border-bottom:1px solid var(--card-border);
+                                        padding-bottom:6px;
+                                        margin-bottom:8px;
+                                    "
+                                >
+
+                                    <span
+                                        style="
+                                            display:inline-block;
+                                            width:18px;
+                                            height:18px;
+                                            vertical-align:middle;
+                                            margin-right:5px;
+                                            color:var(--gold);
+                                        "
+                                    >
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            style="
+                                                width:100%;
+                                                height:100%;
+                                                fill:none;
+                                                stroke:currentColor;
+                                                stroke-width:1.8;
+                                            "
+                                        >
+                                            <path d="M4 7h16"></path>
+                                            <path d="M6 4h12"></path>
+                                            <rect x="4" y="7" width="16" height="13" rx="2"></rect>
+                                            <path d="M8 13h4"></path>
+                                        </svg>
+                                    </span>
+
+                                    {{ wallet.bank_name }}
+
+                                </div>
+
+
+                                <div
+                                    style="
+                                        font-size:13px;
+                                        margin:4px 0;
+                                        color:var(--text-dim);
+                                    "
+                                >
+                                    Entidade:
+
+                                    <strong style="color:#111827;">
+                                        {{ wallet.account_holder_name }}
+                                    </strong>
+                                </div>
+
+
+                                <div
+                                    style="
+                                        font-size:12px;
+                                        color:var(--text-dim);
+                                        margin-top:8px;
+                                    "
+                                >
+                                    Referência / Nº de Telefone:
+                                </div>
+
+
+                                <div class="copy-panel">
+
+                                    <span
+                                        class="copy-text"
+                                        id="iban-kz-{{ forloop.counter }}"
+                                    >
+                                        {{ wallet.IBAN }}
+                                    </span>
+
+                                    <button
+                                        type="button"
+                                        class="btn-copy"
+                                        onclick="copyData('iban-kz-{{ forloop.counter }}')"
+                                    >
+                                        COPIAR
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="btn-glow"
+                        id="go-to-3"
+                        disabled
+                    >
+                        Já fiz o pagamento
+                    </button>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- ETAPA 3 -->
+                <!-- ========================= -->
+
+                <div id="step-3" style="display:none;">
+
+                    <div>
+
+                        <div
+                            class="card-ui"
+                            style="
+                                border:1px solid var(--tech-blue);
+                                background:var(--soft-blue);
+                                margin-bottom:20px;
+                            "
+                        >
+
+                            <div
+                                style="
+                                    display:flex;
+                                    justify-content:space-between;
+                                    align-items:center;
+                                    gap:15px;
+                                "
+                            >
+
+                                <span class="balance-label">
+                                    Total a Depositar:
+                                </span>
+
+                                <span
+                                    id="conf-kz"
+                                    style="
+                                        color:#111827;
+                                        font-size:20px;
+                                        font-weight:900;
+                                        text-align:right;
+                                    "
+                                >
+                                    <span class="money-main">
+                                        0 AOA
+                                    </span>
+
+                                    <span
+                                        class="money-secondary"
+                                        style="font-size:11px;"
+                                    >
+                                        0,00 BRL
+                                    </span>
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <label class="input-label">
+                            Anexar Comprovativo Digital
+                        </label>
+
+
+                        <div
+                            class="upload-box"
+                            onclick="document.getElementById('proof-file').click()"
+                            style="cursor:pointer;"
+                        >
+
+                            <span
+                                class="custom-icon"
+                                style="
+                                    width:34px;
+                                    height:34px;
+                                    margin:0 auto 10px auto;
+                                "
+                            >
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 16V4"></path>
+                                    <path d="M8 8l4-4 4 4"></path>
+                                    <path d="M5 14v5h14v-5"></path>
+                                </svg>
+                            </span>
+
+                            <div
+                                id="file-name"
+                                style="
+                                    font-size:13px;
+                                    color:var(--text-dim);
+                                    font-weight:600;
+                                "
+                            >
+                                Carregar imagem do recibo
+                            </div>
+
+                            <input
+                                type="file"
+                                name="proof_of_payment"
+                                id="proof-file"
+                                hidden
+                                accept="image/*"
+                                required
+                            >
+
+                        </div>
+
+
+                        <label
+                            class="input-label"
+                            style="margin-top:20px;"
+                        >
+                            Nome do Titular da Conta de Origem
+                        </label>
+
+
+                        <div class="amount-input-wrapper">
+
+                            <input
+                                type="text"
+                                name="payer_name"
+                                placeholder="Nome de quem enviou"
+                                required
+                                style="
+                                    font-size:15px;
+                                    font-weight:600;
+                                "
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="btn-glow"
+                        style="
+                            background:#10b981;
+                            box-shadow:0 6px 20px rgba(16,185,129,0.2);
+                        "
+                    >
+                        Confirmar Depósito
+                    </button>
+
+                </div>
+
+            </form>
+
+        {% endif %}
+
+    </div>
+</div>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        /*
+         * ==========================================================
+         * CONFIGURAÇÃO MONETÁRIA
+         * ==========================================================
+         *
+         * 1 AOA = 0,0057 BRL
+         *
+         * AOA continua sendo a moeda principal.
+         * BRL é SOMENTE para exibição.
+         *
+         * O backend continua recebendo AOA.
+         */
+
+        const AOA_TO_BRL = 0.0057;
+
+
+        /*
+         * ==========================================================
+         * FUNÇÕES MONETÁRIAS
+         * ==========================================================
+         */
+
+        function toNumber(value) {
+            if (value === null || value === undefined || value === '') {
+                return 0;
+            }
+
+            const normalized = String(value)
+                .replace(/\s/g, '')
+                .replace(',', '.');
+
+            const number = parseFloat(normalized);
+
+            return isNaN(number) ? 0 : number;
+        }
+
+
+        function formatAOA(value) {
+            const number = toNumber(value);
+
+            return number.toLocaleString('pt-BR', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 2
+            });
+        }
+
+
+        function formatBRL(value) {
+            const number = toNumber(value);
+
+            return number.toLocaleString('pt-BR', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+
+        function convertAOAToBRL(aoa) {
+            return toNumber(aoa) * AOA_TO_BRL;
+        }
+
+
+        /*
+         * ==========================================================
+         * SALDO - AOA PRINCIPAL / BRL ABAIXO
+         * ==========================================================
+         */
+
+        document.querySelectorAll('[data-aoa]').forEach(element => {
+
+            const aoa = toNumber(element.dataset.aoa);
+
+            /*
+             * Só atualizamos elementos que possuem o atributo
+             * data-aoa e que são conversões BRL.
+             */
+
+            if (
+                element.classList.contains('money-secondary') ||
+                element.classList.contains('val-brl')
+            ) {
+                element.textContent =
+                    formatBRL(convertAOAToBRL(aoa)) + ' BRL';
+            }
+
+        });
+
+
+        const kzInput = document.getElementById('kz-input');
+        const next1 = document.getElementById('go-to-2');
+        const inputBrl = document.getElementById('input-brl');
+
+
+        /*
+         * ==========================================================
+         * INPUT DE AOA
+         * ==========================================================
+         */
+
+        if (kzInput) {
+
+            kzInput.addEventListener('input', () => {
+
+                const val = toNumber(kzInput.value);
+
+                /*
+                 * IMPORTANTE:
+                 * Continua enviando AOA para o backend.
+                 */
+                document.getElementById('final_amount_kz').value = val;
+
+                next1.disabled = val <= 0;
+
+
+                /*
+                 * Exibição da conversão em BRL.
+                 */
+                if (inputBrl) {
+
+                    const brl = convertAOAToBRL(val);
+
+                    inputBrl.textContent =
+                        formatBRL(brl) + ' BRL';
+
+                }
+
+            });
+
+        }
+
+
+        /*
+         * ==========================================================
+         * BOTÕES DE VALORES RÁPIDOS
+         * ==========================================================
+         */
+
+        document.querySelectorAll('.val-btn').forEach(btn => {
+
+            const aoa = toNumber(btn.dataset.val);
+
+            const brlElement = btn.querySelector('.val-brl');
+
+            if (brlElement) {
+
+                brlElement.textContent =
+                    formatBRL(convertAOAToBRL(aoa)) + ' BRL';
+
+            }
+
+
+            btn.addEventListener('click', () => {
+
+                kzInput.value = btn.dataset.val;
+
+                kzInput.dispatchEvent(new Event('input'));
+
+                document.querySelectorAll('.val-btn').forEach(b => {
+                    b.classList.remove('active');
+                });
+
+                btn.classList.add('active');
+
+            });
+
+        });
+
+
+        /*
+         * ==========================================================
+         * SELEÇÃO DO CANAL DE PAGAMENTO
+         * ==========================================================
+         */
+
+        document.querySelectorAll('.method-card').forEach(card => {
+
+            card.addEventListener('click', () => {
+
+                document.querySelectorAll('.method-card').forEach(c => {
+                    c.classList.remove('active');
+                });
+
+                card.classList.add('active');
+
+
+                const method = card.dataset.method;
+
+                document.getElementById('id_payment_method').value = method;
+
+
+                document.querySelectorAll('.payment-details').forEach(d => {
+                    d.style.display = 'none';
+                });
+
+
+                const targetDetail =
+                    document.getElementById(`${method}-details`);
+
+
+                if (targetDetail) {
+                    targetDetail.style.display = 'block';
+                }
+
+
+                document.getElementById('go-to-3').disabled = false;
+
+            });
+
+        });
+
+
+        /*
+         * ==========================================================
+         * AVANÇAR PARA ETAPA 2
+         * ==========================================================
+         */
+
+        document.getElementById('go-to-2').onclick = () => {
+            switchStep(2);
+        };
+
+
+        /*
+         * ==========================================================
+         * AVANÇAR PARA ETAPA 3
+         * ==========================================================
+         */
+
+        document.getElementById('go-to-3').onclick = () => {
+
+            const valInput = toNumber(kzInput.value);
+
+            const confKz = document.getElementById('conf-kz');
+
+            const brl = convertAOAToBRL(valInput);
+
+
+            /*
+             * AOA PRIMEIRO
+             */
+            confKz.innerHTML = `
+                <span class="money-main">
+                    ${formatAOA(valInput)} AOA
+                </span>
+
+                <span
+                    class="money-secondary"
+                    style="font-size:11px;"
+                >
+                    ${formatBRL(brl)} BRL
+                </span>
+            `;
+
+
+            switchStep(3);
+
+        };
+
+
+        /*
+         * ==========================================================
+         * TROCA DAS ETAPAS
+         * ==========================================================
+         */
+
+        function switchStep(n) {
+
+            document
+                .querySelectorAll('[id^="step-"]')
+                .forEach(s => {
+                    s.style.display = 'none';
+                });
+
+
+            const targetStep = document.getElementById(`step-${n}`);
+
+            if (targetStep) {
+                targetStep.style.display = 'block';
+            }
+
+
+            document
+                .querySelectorAll('.step-item')
+                .forEach((it, idx) => {
+
+                    it.classList.toggle('active', idx < n);
+
+                });
+
+
+            window.scrollTo(0, 0);
+
+        }
+
+
+        /*
+         * ==========================================================
+         * CARREGAMENTO DO COMPROVATIVO
+         * ==========================================================
+         */
+
+        const proofFile = document.getElementById('proof-file');
+
+        if (proofFile) {
+
+            proofFile.onchange = function() {
+
+                if (this.files[0]) {
+
+                    document.getElementById('file-name').innerHTML =
+                        "<span style='color:#10b981;'>✓ " +
+                        this.files[0].name +
+                        "</span>";
+
+                }
+
+            };
+
+        }
+
+    });
+
+
+    /*
+     * ==========================================================
+     * FUNÇÃO DE COPIAR
+     * ==========================================================
+     */
+
+    function copyData(id) {
+
+        const textElement = document.getElementById(id);
+
+        if (!textElement) {
+            return;
+        }
+
+        const text =
+            textElement.innerText ||
+            textElement.textContent;
+
+
+        if (navigator.clipboard) {
+
+            navigator.clipboard.writeText(text).then(() => {
+
+                alert("Copiado para a área de transferência!");
+
+            });
+
+        } else {
+
+            /*
+             * Fallback para navegadores que não suportam
+             * navigator.clipboard.
+             */
+
+            const textarea = document.createElement('textarea');
+
+            textarea.value = text;
+
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+
+            document.body.appendChild(textarea);
+
+            textarea.select();
+
+            try {
+                document.execCommand('copy');
+                alert("Copiado para a área de transferência!");
+            } catch (error) {
+                alert("Não foi possível copiar automaticamente.");
+            }
+
+            document.body.removeChild(textarea);
+
+        }
+
+    }
+</script>
+
+{% endblock %}

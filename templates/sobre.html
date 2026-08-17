@@ -1,0 +1,3374 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Legalidade e Regulamentação | Sarwa{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* ============================================================
+   SARWA
+   PÁGINA DE LEGALIDADE E REGULAMENTAÇÃO
+
+   - Fundo branco
+   - Sem contactos
+   - Sem URLs externas
+   - Sem alertas
+   - Sem imagens externas
+   - SVG incorporado
+   - Tipografia estável e profissional
+============================================================ */
+
+
+/* ============================================================
+   VARIÁVEIS
+============================================================ */
+
+:root {
+
+    --legal-blue: #125fc4;
+    --legal-blue-dark: #0b3f85;
+    --legal-blue-soft: #edf5ff;
+
+    --legal-green: #087b5d;
+    --legal-green-soft: #ecf9f4;
+
+    --legal-text: #17263a;
+    --legal-text-dark: #0b1b2d;
+    --legal-muted: #64748b;
+
+    --legal-bg: #f5f7fa;
+    --legal-card: #ffffff;
+
+    --legal-border: #e2e8f0;
+
+    --legal-shadow:
+        0 8px 28px rgba(15, 35, 60, 0.07);
+
+    --legal-radius: 20px;
+}
+
+
+/* ============================================================
+   RESET DA PÁGINA
+============================================================ */
+
+.legal-page,
+.legal-page * {
+
+    box-sizing: border-box;
+}
+
+
+.legal-page {
+
+    width: 100%;
+    min-height: 100vh;
+
+    margin: 0;
+    padding: 0 0 70px 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #f8fafc 45%,
+            #f4f7fa 100%
+        );
+
+    color: var(--legal-text);
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 16px;
+
+    line-height: 1.6;
+
+    overflow-x: hidden;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* ============================================================
+   EVITA TEXTO DESFEITO
+============================================================ */
+
+.legal-page h1,
+.legal-page h2,
+.legal-page h3,
+.legal-page p,
+.legal-page span,
+.legal-page strong,
+.legal-page div {
+
+    max-width: 100%;
+
+    overflow-wrap: break-word;
+    word-break: normal;
+
+    hyphens: none;
+
+    text-rendering: optimizeLegibility;
+}
+
+
+/* ============================================================
+   CONTAINER PRINCIPAL
+============================================================ */
+
+.legal-container {
+
+    width: calc(100% - 32px);
+
+    max-width: 760px;
+
+    margin: 0 auto;
+
+    padding: 0;
+}
+
+
+/* ============================================================
+   CABEÇALHO
+============================================================ */
+
+.legal-header {
+
+    width: calc(100% - 32px);
+
+    max-width: 760px;
+
+    margin: 0 auto;
+
+    padding: 18px 0 0 0;
+}
+
+
+.back-btn {
+
+    width: 44px;
+    height: 44px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: #34465c;
+
+    text-decoration: none;
+
+    border-radius: 12px;
+
+    transition:
+        background .2s ease,
+        transform .2s ease;
+}
+
+
+.back-btn:hover {
+
+    background: #edf2f7;
+}
+
+
+.back-btn:active {
+
+    transform: scale(.94);
+}
+
+
+.back-btn svg {
+
+    width: 23px;
+    height: 23px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 2;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* ============================================================
+   CABEÇALHO PRINCIPAL
+============================================================ */
+
+.legal-hero {
+
+    width: 100%;
+
+    text-align: center;
+
+    padding: 38px 0 34px;
+}
+
+
+.hero-icon {
+
+    width: 92px;
+    height: 92px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #eaf3ff,
+            #f6faff
+        );
+
+    border: 1px solid #dbe8f8;
+
+    box-shadow:
+        0 10px 28px rgba(18, 95, 196, .10);
+}
+
+
+.hero-icon svg {
+
+    width: 52px;
+    height: 52px;
+
+    fill: none;
+
+    stroke: var(--legal-blue);
+
+    stroke-width: 1.7;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+.hero-label {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 30px;
+
+    padding: 6px 13px;
+
+    border-radius: 999px;
+
+    background: var(--legal-green-soft);
+
+    border: 1px solid #cdeee2;
+
+    color: var(--legal-green);
+
+    font-size: 10px;
+
+    line-height: 1.2;
+
+    font-weight: 800;
+
+    letter-spacing: .55px;
+
+    text-transform: uppercase;
+}
+
+
+.hero-title {
+
+    margin: 18px 0 0;
+
+    color: var(--legal-text-dark);
+
+    font-size: clamp(32px, 7vw, 46px);
+
+    line-height: 1.08;
+
+    font-weight: 900;
+
+    letter-spacing: -1.2px;
+}
+
+
+.hero-subtitle {
+
+    display: block;
+
+    margin-top: 8px;
+
+    color: var(--legal-blue);
+
+    font-size: clamp(19px, 4.5vw, 27px);
+
+    line-height: 1.25;
+
+    font-weight: 800;
+
+    letter-spacing: -.3px;
+}
+
+
+.hero-description {
+
+    width: 100%;
+
+    max-width: 620px;
+
+    margin: 17px auto 0;
+
+    color: var(--legal-muted);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    font-weight: 400;
+}
+
+
+/* ============================================================
+   SECÇÕES
+============================================================ */
+
+.legal-section {
+
+    width: 100%;
+
+    margin: 0 0 18px 0;
+}
+
+
+.legal-card {
+
+    width: 100%;
+
+    background: var(--legal-card);
+
+    border: 1px solid var(--legal-border);
+
+    border-radius: var(--legal-radius);
+
+    box-shadow: var(--legal-shadow);
+
+    padding: 24px;
+
+    overflow: hidden;
+}
+
+
+/* ============================================================
+   TÍTULO DAS SECÇÕES
+============================================================ */
+
+.section-heading {
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    margin: 0 0 20px 0;
+}
+
+
+.section-heading-icon {
+
+    width: 45px;
+    height: 45px;
+
+    min-width: 45px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background: var(--legal-blue-soft);
+
+    color: var(--legal-blue);
+}
+
+
+.section-heading-icon svg {
+
+    width: 22px;
+    height: 22px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+.section-heading-text {
+
+    min-width: 0;
+
+    flex: 1;
+}
+
+
+.section-heading-title {
+
+    margin: 0;
+
+    color: var(--legal-text-dark);
+
+    font-size: 18px;
+
+    line-height: 1.3;
+
+    font-weight: 850;
+
+    letter-spacing: -.25px;
+}
+
+
+.section-heading-subtitle {
+
+    display: block;
+
+    margin-top: 4px;
+
+    color: #8996a8;
+
+    font-size: 10px;
+
+    line-height: 1.5;
+
+    font-weight: 500;
+}
+
+
+/* ============================================================
+   STATUS PRINCIPAL
+============================================================ */
+
+.status-main {
+
+    width: 100%;
+
+    padding: 18px;
+
+    margin-bottom: 16px;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eefaf6,
+            #f8fcfa
+        );
+
+    border: 1px solid #d3eee4;
+
+    border-radius: 17px;
+}
+
+
+.status-check {
+
+    width: 46px;
+    height: 46px;
+
+    min-width: 46px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background: #d9f5eb;
+
+    color: var(--legal-green);
+}
+
+
+.status-check svg {
+
+    width: 24px;
+    height: 24px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 2;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+.status-content {
+
+    min-width: 0;
+
+    flex: 1;
+}
+
+
+.status-title {
+
+    margin: 0 0 5px;
+
+    color: var(--legal-green);
+
+    font-size: 14px;
+
+    line-height: 1.45;
+
+    font-weight: 850;
+}
+
+
+.status-description {
+
+    margin: 0;
+
+    color: #5f746c;
+
+    font-size: 11px;
+
+    line-height: 1.75;
+
+    font-weight: 400;
+}
+
+
+.active-status {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin-top: 11px;
+
+    padding: 7px 11px;
+
+    border-radius: 999px;
+
+    background: #dff6ed;
+
+    color: #087254;
+
+    font-size: 10px;
+
+    line-height: 1.2;
+
+    font-weight: 900;
+
+    text-transform: uppercase;
+
+    letter-spacing: .4px;
+}
+
+
+.active-status-dot {
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #0c9b72;
+}
+
+
+/* ============================================================
+   GRELHA DE INFORMAÇÕES
+============================================================ */
+
+.legal-info-grid {
+
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 11px;
+}
+
+
+.legal-info {
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 92px;
+
+    padding: 14px;
+
+    background: #f9fbfd;
+
+    border: 1px solid #e7edf3;
+
+    border-radius: 15px;
+}
+
+
+.legal-info-label {
+
+    display: block;
+
+    margin: 0 0 7px 0;
+
+    color: #8996a7;
+
+    font-size: 9px;
+
+    line-height: 1.3;
+
+    font-weight: 800;
+
+    letter-spacing: .45px;
+
+    text-transform: uppercase;
+}
+
+
+.legal-info-value {
+
+    display: block;
+
+    color: var(--legal-text-dark);
+
+    font-size: 12px;
+
+    line-height: 1.55;
+
+    font-weight: 750;
+}
+
+
+.legal-info-value.blue {
+
+    color: var(--legal-blue);
+}
+
+
+.legal-info-value.green {
+
+    color: var(--legal-green);
+}
+
+
+/* ============================================================
+   LISTA JURÍDICA
+============================================================ */
+
+.legal-list {
+
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+
+.legal-list-item {
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 14px;
+
+    background: #fafbfd;
+
+    border: 1px solid #e7edf3;
+
+    border-radius: 15px;
+}
+
+
+.legal-number {
+
+    width: 31px;
+    height: 31px;
+
+    min-width: 31px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    background: var(--legal-blue-soft);
+
+    color: var(--legal-blue);
+
+    font-size: 9px;
+
+    line-height: 1;
+
+    font-weight: 900;
+}
+
+
+.legal-list-content {
+
+    min-width: 0;
+
+    flex: 1;
+}
+
+
+.legal-list-title {
+
+    display: block;
+
+    margin: 0 0 4px 0;
+
+    color: var(--legal-text-dark);
+
+    font-size: 12px;
+
+    line-height: 1.45;
+
+    font-weight: 850;
+}
+
+
+.legal-list-text {
+
+    display: block;
+
+    margin: 0;
+
+    color: #718095;
+
+    font-size: 10.5px;
+
+    line-height: 1.7;
+
+    font-weight: 400;
+}
+
+
+/* ============================================================
+   ATIVIDADES REGULADAS
+============================================================ */
+
+.activities {
+
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 11px;
+}
+
+
+.activity {
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 16px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #f5f9ff,
+            #ffffff
+        );
+
+    border: 1px solid #dfeaf7;
+
+    border-radius: 16px;
+}
+
+
+.activity-icon {
+
+    width: 40px;
+    height: 40px;
+
+    margin-bottom: 13px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background: var(--legal-blue-soft);
+
+    color: var(--legal-blue);
+}
+
+
+.activity-icon svg {
+
+    width: 20px;
+    height: 20px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.7;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+.activity-title {
+
+    display: block;
+
+    margin: 0 0 7px 0;
+
+    color: var(--legal-text-dark);
+
+    font-size: 11px;
+
+    line-height: 1.45;
+
+    font-weight: 850;
+}
+
+
+.activity-text {
+
+    display: block;
+
+    margin: 0;
+
+    color: #748399;
+
+    font-size: 9.7px;
+
+    line-height: 1.65;
+
+    font-weight: 400;
+}
+
+
+/* ============================================================
+   REGULADOR
+============================================================ */
+
+.regulator-box {
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 17px;
+
+    padding: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f1f6fc,
+            #ffffff
+        );
+
+    border: 1px solid #e1e9f2;
+
+    border-radius: 17px;
+}
+
+
+.regulator-icon {
+
+    width: 65px;
+    height: 65px;
+
+    min-width: 65px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 17px;
+
+    background: var(--legal-blue-soft);
+
+    color: var(--legal-blue);
+}
+
+
+.regulator-icon svg {
+
+    width: 35px;
+    height: 35px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.6;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+.regulator-content {
+
+    min-width: 0;
+
+    flex: 1;
+}
+
+
+.regulator-name {
+
+    margin: 0 0 5px 0;
+
+    color: var(--legal-text-dark);
+
+    font-size: 15px;
+
+    line-height: 1.4;
+
+    font-weight: 850;
+}
+
+
+.regulator-abbreviation {
+
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: var(--legal-blue);
+
+    font-size: 11px;
+
+    line-height: 1.3;
+
+    font-weight: 900;
+
+    letter-spacing: .4px;
+}
+
+
+.regulator-description {
+
+    margin: 0;
+
+    color: #718095;
+
+    font-size: 10.5px;
+
+    line-height: 1.65;
+}
+
+
+/* ============================================================
+   TIMELINE LEGAL
+============================================================ */
+
+.timeline {
+
+    width: 100%;
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+.timeline-item {
+
+    width: 100%;
+
+    position: relative;
+
+    padding:
+        0 0 27px 34px;
+}
+
+
+.timeline-item:last-child {
+
+    padding-bottom: 0;
+}
+
+
+.timeline-item::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 14px;
+    bottom: 0;
+    left: 9px;
+
+    width: 1px;
+
+    background: #dbe3ec;
+}
+
+
+.timeline-item:last-child::before {
+
+    display: none;
+}
+
+
+.timeline-dot {
+
+    position: absolute;
+
+    top: 5px;
+    left: 4px;
+
+    width: 11px;
+    height: 11px;
+
+    border-radius: 50%;
+
+    background: var(--legal-blue);
+
+    border: 3px solid #ffffff;
+
+    box-shadow:
+        0 0 0 1px #bdd6f3;
+}
+
+
+.timeline-date {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--legal-blue);
+
+    font-size: 9px;
+
+    line-height: 1.3;
+
+    font-weight: 900;
+
+    letter-spacing: .45px;
+}
+
+
+.timeline-title {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--legal-text-dark);
+
+    font-size: 13px;
+
+    line-height: 1.45;
+
+    font-weight: 850;
+}
+
+
+.timeline-text {
+
+    display: block;
+
+    color: #718095;
+
+    font-size: 10.5px;
+
+    line-height: 1.75;
+
+    font-weight: 400;
+}
+
+
+/* ============================================================
+   DOCUMENTO VISUAL
+============================================================ */
+
+.document-visual {
+
+    width: 100%;
+
+    min-height: 175px;
+
+    margin-bottom: 18px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f3f7fc,
+            #ffffff
+        );
+
+    border: 1px solid #e4ebf3;
+
+    border-radius: 17px;
+}
+
+
+.document-paper {
+
+    position: relative;
+
+    width: 190px;
+    min-height: 135px;
+
+    padding: 16px;
+
+    background: #ffffff;
+
+    border: 1px solid #dce4ed;
+
+    border-radius: 9px;
+
+    box-shadow:
+        0 10px 25px rgba(18, 44, 75, .10);
+}
+
+
+.paper-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 14px;
+}
+
+
+.paper-symbol {
+
+    width: 27px;
+    height: 27px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 7px;
+
+    background: var(--legal-blue-soft);
+
+    color: var(--legal-blue);
+
+    font-size: 7px;
+
+    line-height: 1;
+
+    font-weight: 900;
+}
+
+
+.paper-heading {
+
+    width: 82px;
+    height: 7px;
+
+    border-radius: 5px;
+
+    background: #23354a;
+}
+
+
+.paper-line {
+
+    width: 100%;
+    height: 5px;
+
+    margin-top: 8px;
+
+    border-radius: 5px;
+
+    background: #e7edf3;
+}
+
+
+.paper-line.medium {
+
+    width: 75%;
+}
+
+
+.paper-line.short {
+
+    width: 55%;
+}
+
+
+.paper-seal {
+
+    position: absolute;
+
+    right: 14px;
+    bottom: 13px;
+
+    width: 39px;
+    height: 39px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid #9ad4c2;
+
+    border-radius: 50%;
+
+    color: var(--legal-green);
+
+    font-size: 6px;
+
+    line-height: 1.1;
+
+    font-weight: 900;
+
+    text-align: center;
+}
+
+
+/* ============================================================
+   CONFORMIDADE
+============================================================ */
+
+.compliance-grid {
+
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+}
+
+
+.compliance-item {
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 14px;
+
+    background: #f9fbfd;
+
+    border: 1px solid #e6edf3;
+
+    border-radius: 15px;
+}
+
+
+.compliance-top {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 7px;
+}
+
+
+.compliance-icon {
+
+    width: 29px;
+    height: 29px;
+
+    min-width: 29px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+
+    background: var(--legal-green-soft);
+
+    color: var(--legal-green);
+}
+
+
+.compliance-icon svg {
+
+    width: 15px;
+    height: 15px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 2.2;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+.compliance-title {
+
+    color: var(--legal-text-dark);
+
+    font-size: 11px;
+
+    line-height: 1.4;
+
+    font-weight: 850;
+}
+
+
+.compliance-text {
+
+    display: block;
+
+    color: #748399;
+
+    font-size: 9.7px;
+
+    line-height: 1.65;
+}
+
+
+/* ============================================================
+   RESUMO LEGAL
+============================================================ */
+
+.legal-summary {
+
+    width: 100%;
+
+    padding: 24px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            #f1f7ff,
+            #ffffff
+        );
+
+    border: 1px solid #dce9f8;
+
+    border-radius: 18px;
+}
+
+
+.summary-icon {
+
+    width: 58px;
+    height: 58px;
+
+    margin: 0 auto 13px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 17px;
+
+    background: var(--legal-blue-soft);
+
+    color: var(--legal-blue);
+}
+
+
+.summary-icon svg {
+
+    width: 30px;
+    height: 30px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.7;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+.summary-title {
+
+    margin: 0 0 9px 0;
+
+    color: var(--legal-text-dark);
+
+    font-size: 18px;
+
+    line-height: 1.35;
+
+    font-weight: 900;
+}
+
+
+.summary-text {
+
+    max-width: 620px;
+
+    margin: 0 auto;
+
+    color: #718095;
+
+    font-size: 10.8px;
+
+    line-height: 1.8;
+
+    font-weight: 400;
+}
+
+
+/* ============================================================
+   RODAPÉ
+============================================================ */
+
+.legal-footer {
+
+    width: calc(100% - 32px);
+
+    max-width: 760px;
+
+    margin: 0 auto;
+
+    padding: 18px 0 0;
+
+    text-align: center;
+
+    color: #8a97a7;
+
+    font-size: 9.5px;
+
+    line-height: 1.7;
+}
+
+
+.legal-footer strong {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #526276;
+
+    font-size: 10px;
+
+    line-height: 1.4;
+
+    font-weight: 850;
+
+    letter-spacing: .3px;
+}
+
+
+/* ============================================================
+   TABLET
+============================================================ */
+
+@media (max-width: 680px) {
+
+    .legal-container {
+
+        width: calc(100% - 24px);
+    }
+
+
+    .legal-header {
+
+        width: calc(100% - 24px);
+    }
+
+
+    .activities {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .activity {
+
+        min-height: auto;
+    }
+
+}
+
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 520px) {
+
+    .legal-container {
+
+        width: calc(100% - 20px);
+    }
+
+
+    .legal-header {
+
+        width: calc(100% - 20px);
+
+        padding-top: 12px;
+    }
+
+
+    .legal-card {
+
+        padding: 17px;
+
+        border-radius: 17px;
+    }
+
+
+    .legal-hero {
+
+        padding: 27px 0 28px;
+    }
+
+
+    .hero-icon {
+
+        width: 78px;
+        height: 78px;
+
+        border-radius: 21px;
+    }
+
+
+    .hero-icon svg {
+
+        width: 44px;
+        height: 44px;
+    }
+
+
+    .hero-title {
+
+        font-size: 31px;
+
+        letter-spacing: -.8px;
+    }
+
+
+    .hero-subtitle {
+
+        font-size: 20px;
+    }
+
+
+    .hero-description {
+
+        font-size: 11.5px;
+
+        line-height: 1.75;
+    }
+
+
+    .section-heading {
+
+        gap: 10px;
+
+        margin-bottom: 16px;
+    }
+
+
+    .section-heading-icon {
+
+        width: 40px;
+        height: 40px;
+
+        min-width: 40px;
+    }
+
+
+    .section-heading-title {
+
+        font-size: 16px;
+    }
+
+
+    .section-heading-subtitle {
+
+        font-size: 9px;
+    }
+
+
+    .status-main {
+
+        padding: 14px;
+
+        gap: 11px;
+    }
+
+
+    .status-check {
+
+        width: 40px;
+        height: 40px;
+
+        min-width: 40px;
+    }
+
+
+    .status-title {
+
+        font-size: 12px;
+    }
+
+
+    .status-description {
+
+        font-size: 10.5px;
+
+        line-height: 1.7;
+    }
+
+
+    .legal-info-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .legal-info {
+
+        min-height: auto;
+
+        padding: 13px;
+    }
+
+
+    .legal-info-value {
+
+        font-size: 11.5px;
+    }
+
+
+    .regulator-box {
+
+        align-items: flex-start;
+
+        padding: 14px;
+
+        gap: 12px;
+    }
+
+
+    .regulator-icon {
+
+        width: 52px;
+        height: 52px;
+
+        min-width: 52px;
+    }
+
+
+    .regulator-icon svg {
+
+        width: 28px;
+        height: 28px;
+    }
+
+
+    .regulator-name {
+
+        font-size: 13px;
+    }
+
+
+    .regulator-description {
+
+        font-size: 10px;
+    }
+
+
+    .compliance-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .timeline-text {
+
+        font-size: 10px;
+
+        line-height: 1.7;
+    }
+
+
+    .document-paper {
+
+        width: 175px;
+    }
+
+}
+
+
+/* ============================================================
+   MOBILE PEQUENO
+============================================================ */
+
+@media (max-width: 380px) {
+
+    .legal-container {
+
+        width: calc(100% - 16px);
+    }
+
+
+    .legal-header {
+
+        width: calc(100% - 16px);
+    }
+
+
+    .legal-card {
+
+        padding: 14px;
+    }
+
+
+    .hero-title {
+
+        font-size: 28px;
+    }
+
+
+    .hero-subtitle {
+
+        font-size: 18px;
+    }
+
+
+    .section-heading-title {
+
+        font-size: 15px;
+    }
+
+
+    .legal-list-item {
+
+        padding: 12px;
+
+        gap: 9px;
+    }
+
+
+    .legal-number {
+
+        width: 28px;
+        height: 28px;
+
+        min-width: 28px;
+    }
+
+}
+
+
+/* ============================================================
+   ACESSIBILIDADE
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .legal-page * {
+
+        scroll-behavior: auto !important;
+
+        transition: none !important;
+
+        animation: none !important;
+    }
+
+}
+
+</style>
+
+
+<!-- ============================================================
+     PÁGINA
+============================================================ -->
+
+<div class="legal-page">
+
+
+    <!-- ========================================================
+         VOLTAR
+    ========================================================= -->
+
+    <header class="legal-header">
+
+        <a
+            href="{% url 'home' %}"
+            class="back-btn"
+            aria-label="Voltar"
+        >
+
+            <svg viewBox="0 0 24 24">
+
+                <line
+                    x1="19"
+                    y1="12"
+                    x2="5"
+                    y2="12">
+                </line>
+
+                <polyline
+                    points="12 19 5 12 12 5">
+                </polyline>
+
+            </svg>
+
+        </a>
+
+    </header>
+
+
+    <main class="legal-container">
+
+
+        <!-- ====================================================
+             TÍTULO
+        ===================================================== -->
+
+        <section class="legal-hero">
+
+
+            <div class="hero-icon">
+
+                <svg viewBox="0 0 64 64">
+
+                    <path
+                        d="M32 6L53 15V29C53 42 44 52 32 57C20 52 11 42 11 29V15L32 6Z">
+                    </path>
+
+                    <path
+                        d="M21 32L28 39L44 23">
+                    </path>
+
+                </svg>
+
+            </div>
+
+
+            <div class="hero-label">
+
+                REGISTRO E CONFORMIDADE
+
+            </div>
+
+
+            <h1 class="hero-title">
+
+                SARWA
+
+                <span class="hero-subtitle">
+                    Legalidade e Regulamentação
+                </span>
+
+            </h1>
+
+
+            <p class="hero-description">
+
+                Informações institucionais e regulatórias
+                sobre a entidade Sarwa Digital Wealth
+                (Capital) Limited, sua autorização,
+                jurisdição, atividades reguladas e
+                identificação jurídica.
+
+            </p>
+
+        </section>
+
+
+
+        <!-- ====================================================
+             01 — IDENTIFICAÇÃO LEGAL
+        ===================================================== -->
+
+        <section class="legal-section">
+
+            <div class="legal-card">
+
+
+                <div class="section-heading">
+
+                    <div class="section-heading-icon">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <path
+                                d="M4 5H20V19H4Z">
+                            </path>
+
+                            <path
+                                d="M8 9H16">
+                            </path>
+
+                            <path
+                                d="M8 13H14">
+                            </path>
+
+                        </svg>
+
+                    </div>
+
+
+                    <div class="section-heading-text">
+
+                        <h2 class="section-heading-title">
+
+                            Identificação legal
+
+                        </h2>
+
+                        <span class="section-heading-subtitle">
+
+                            Dados oficiais de identificação da entidade
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="status-main">
+
+
+                    <div class="status-check">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <path
+                                d="M5 12L10 17L19 7">
+                            </path>
+
+                        </svg>
+
+                    </div>
+
+
+                    <div class="status-content">
+
+                        <div class="status-title">
+
+                            Entidade registrada no Public Register da FSRA
+
+                        </div>
+
+
+                        <p class="status-description">
+
+                            A Sarwa Digital Wealth (Capital) Limited
+                            consta no registro público da Financial
+                            Services Regulatory Authority do Abu Dhabi
+                            Global Market.
+
+                        </p>
+
+
+                        <div class="active-status">
+
+                            <span class="active-status-dot"></span>
+
+                            Status: Active
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="legal-info-grid">
+
+
+                    <div class="legal-info">
+
+                        <span class="legal-info-label">
+                            Razão social
+                        </span>
+
+                        <span class="legal-info-value">
+                            Sarwa Digital Wealth
+                            (Capital) Limited
+                        </span>
+
+                    </div>
+
+
+                    <div class="legal-info">
+
+                        <span class="legal-info-label">
+                            FSP
+                        </span>
+
+                        <span class="legal-info-value blue">
+                            190037
+                        </span>
+
+                    </div>
+
+
+                    <div class="legal-info">
+
+                        <span class="legal-info-label">
+                            Data do FSP
+                        </span>
+
+                        <span class="legal-info-value">
+                            20 de fevereiro de 2020
+                        </span>
+
+                    </div>
+
+
+                    <div class="legal-info">
+
+                        <span class="legal-info-label">
+                            Tipo de entidade
+                        </span>
+
+                        <span class="legal-info-value">
+                            Financial Firm
+                        </span>
+
+                    </div>
+
+
+                    <div class="legal-info">
+
+                        <span class="legal-info-label">
+                            Estado regulatório
+                        </span>
+
+                        <span class="legal-info-value green">
+                            Active
+                        </span>
+
+                    </div>
+
+
+                    <div class="legal-info">
+
+                        <span class="legal-info-label">
+                            Natureza jurídica
+                        </span>
+
+                        <span class="legal-info-value">
+                            Private Company
+                            Limited By Shares
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ====================================================
+             02 — JURISDIÇÃO
+        ===================================================== -->
+
+        <section class="legal-section">
+
+            <div class="legal-card">
+
+
+                <div class="section-heading">
+
+                    <div class="section-heading-icon">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <path
+                                d="M4 21H20">
+                            </path>
+
+                            <path
+                                d="M5 21V9L12 4L19 9V21">
+                            </path>
+
+                            <path
+                                d="M8 12H16">
+                            </path>
+
+                            <path
+                                d="M8 16H16">
+                            </path>
+
+                        </svg>
+
+                    </div>
+
+
+                    <div class="section-heading-text">
+
+                        <h2 class="section-heading-title">
+
+                            Jurisdição e autoridade
+
+                        </h2>
+
+                        <span class="section-heading-subtitle">
+
+                            Estrutura regulatória aplicável
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="regulator-box">
+
+
+                    <div class="regulator-icon">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <path
+                                d="M4 21H20">
+                            </path>
+
+                            <path
+                                d="M5 21V9L12 4L19 9V21">
+                            </path>
+
+                            <path
+                                d="M8 12H16">
+                            </path>
+
+                            <path
+                                d="M8 16H16">
+                            </path>
+
+                        </svg>
+
+                    </div>
+
+
+                    <div class="regulator-content">
+
+                        <h3 class="regulator-name">
+
+                            Financial Services
+                            Regulatory Authority
+
+                        </h3>
+
+
+                        <span class="regulator-abbreviation">
+
+                            FSRA
+
+                        </span>
+
+
+                        <p class="regulator-description">
+
+                            Autoridade reguladora dos serviços
+                            financeiros do Abu Dhabi Global
+                            Market (ADGM).
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="legal-info-grid"
+                    style="margin-top:11px;"
+                >
+
+
+                    <div class="legal-info">
+
+                        <span class="legal-info-label">
+                            Mercado financeiro
+                        </span>
+
+                        <span class="legal-info-value">
+                            Abu Dhabi Global Market
+                        </span>
+
+                    </div>
+
+
+                    <div class="legal-info">
+
+                        <span class="legal-info-label">
+                            Jurisdição
+                        </span>
+
+                        <span class="legal-info-value">
+                            Emirados Árabes Unidos
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ====================================================
+             03 — ATIVIDADES REGULADAS
+        ===================================================== -->
+
+        <section class="legal-section">
+
+            <div class="legal-card">
+
+
+                <div class="section-heading">
+
+                    <div class="section-heading-icon">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <path
+                                d="M3 21H21">
+                            </path>
+
+                            <path
+                                d="M5 21V10L12 5L19 10V21">
+                            </path>
+
+                            <path
+                                d="M9 21V15H15V21">
+                            </path>
+
+                        </svg>
+
+                    </div>
+
+
+                    <div class="section-heading-text">
+
+                        <h2 class="section-heading-title">
+
+                            Atividades reguladas
+
+                        </h2>
+
+                        <span class="section-heading-subtitle">
+
+                            Atividades indicadas no registro da FSRA
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="activities">
+
+
+                    <!-- ATIVIDADE 1 -->
+
+                    <div class="activity">
+
+                        <div class="activity-icon">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <path
+                                    d="M4 19V9">
+                                </path>
+
+                                <path
+                                    d="M8 19V5">
+                                </path>
+
+                                <path
+                                    d="M12 19V11">
+                                </path>
+
+                                <path
+                                    d="M16 19V7">
+                                </path>
+
+                                <path
+                                    d="M20 19V3">
+                                </path>
+
+                            </svg>
+
+                        </div>
+
+
+                        <span class="activity-title">
+
+                            Managing Assets
+
+                        </span>
+
+
+                        <span class="activity-text">
+
+                            Gestão de ativos dentro do âmbito
+                            das atividades financeiras autorizadas.
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- ATIVIDADE 2 -->
+
+                    <div class="activity">
+
+                        <div class="activity-icon">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <circle
+                                    cx="12"
+                                    cy="12"
+                                    r="8">
+                                </circle>
+
+                                <path
+                                    d="M12 8V12L15 14">
+                                </path>
+
+                            </svg>
+
+                        </div>
+
+
+                        <span class="activity-title">
+
+                            Advising on Investments or Credit
+
+                        </span>
+
+
+                        <span class="activity-text">
+
+                            Aconselhamento sobre investimentos
+                            ou crédito dentro do âmbito
+                            regulatório autorizado.
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- ATIVIDADE 3 -->
+
+                    <div class="activity">
+
+                        <div class="activity-icon">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <path
+                                    d="M5 12H19">
+                                </path>
+
+                                <path
+                                    d="M13 6L19 12L13 18">
+                                </path>
+
+                            </svg>
+
+                        </div>
+
+
+                        <span class="activity-title">
+
+                            Arranging Deals in Investments
+
+                        </span>
+
+
+                        <span class="activity-text">
+
+                            Organização de operações relacionadas
+                            a investimentos dentro do âmbito
+                            autorizado.
+
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ====================================================
+             04 — DOCUMENTAÇÃO
+        ===================================================== -->
+
+        <section class="legal-section">
+
+            <div class="legal-card">
+
+
+                <div class="section-heading">
+
+                    <div class="section-heading-icon">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <path
+                                d="M6 3H14L19 8V21H6Z">
+                            </path>
+
+                            <path
+                                d="M14 3V8H19">
+                            </path>
+
+                            <path
+                                d="M9 12H16">
+                            </path>
+
+                            <path
+                                d="M9 16H16">
+                            </path>
+
+                        </svg>
+
+                    </div>
+
+
+                    <div class="section-heading-text">
+
+                        <h2 class="section-heading-title">
+
+                            Documentação regulatória
+
+                        </h2>
+
+                        <span class="section-heading-subtitle">
+
+                            Elementos oficiais de identificação
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="document-visual">
+
+
+                    <div class="document-paper">
+
+
+                        <div class="paper-header">
+
+                            <div class="paper-symbol">
+                                FSRA
+                            </div>
+
+                            <div class="paper-heading"></div>
+
+                        </div>
+
+
+                        <div class="paper-line"></div>
+
+                        <div class="paper-line medium"></div>
+
+                        <div class="paper-line"></div>
+
+                        <div class="paper-line short"></div>
+
+                        <div class="paper-line medium"></div>
+
+
+                        <div class="paper-seal">
+
+                            OFFICIAL
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="legal-list">
+
+
+                    <div class="legal-list-item">
+
+                        <div class="legal-number">
+                            01
+                        </div>
+
+                        <div class="legal-list-content">
+
+                            <span class="legal-list-title">
+
+                                Financial Services Permission
+
+                            </span>
+
+                            <span class="legal-list-text">
+
+                                Permissão de serviços financeiros
+                                identificada pelo número FSP 190037.
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="legal-list-item">
+
+                        <div class="legal-number">
+                            02
+                        </div>
+
+                        <div class="legal-list-content">
+
+                            <span class="legal-list-title">
+
+                                Registro público
+
+                            </span>
+
+                            <span class="legal-list-text">
+
+                                A entidade consta do Public Register
+                                da Financial Services Regulatory Authority.
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="legal-list-item">
+
+                        <div class="legal-number">
+                            03
+                        </div>
+
+                        <div class="legal-list-content">
+
+                            <span class="legal-list-title">
+
+                                Identificação societária
+
+                            </span>
+
+                            <span class="legal-list-text">
+
+                                A entidade está identificada como
+                                Private Company Limited By Shares.
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="legal-list-item">
+
+                        <div class="legal-number">
+                            04
+                        </div>
+
+                        <div class="legal-list-content">
+
+                            <span class="legal-list-title">
+
+                                Registro de atividades
+
+                            </span>
+
+                            <span class="legal-list-text">
+
+                                O registro público especifica as
+                                atividades financeiras autorizadas
+                                para a entidade.
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ====================================================
+             05 — CONFORMIDADE
+        ===================================================== -->
+
+        <section class="legal-section">
+
+            <div class="legal-card">
+
+
+                <div class="section-heading">
+
+                    <div class="section-heading-icon">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <path
+                                d="M12 3L20 7V12C20 17 16.8 20 12 21C7.2 20 4 17 4 12V7L12 3Z">
+                            </path>
+
+                            <path
+                                d="M8 12L11 15L16 9">
+                            </path>
+
+                        </svg>
+
+                    </div>
+
+
+                    <div class="section-heading-text">
+
+                        <h2 class="section-heading-title">
+
+                            Conformidade regulatória
+
+                        </h2>
+
+                        <span class="section-heading-subtitle">
+
+                            Obrigações e enquadramento legal
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="compliance-grid">
+
+
+                    <div class="compliance-item">
+
+                        <div class="compliance-top">
+
+                            <div class="compliance-icon">
+
+                                <svg viewBox="0 0 24 24">
+
+                                    <path
+                                        d="M5 12L10 17L19 7">
+                                    </path>
+
+                                </svg>
+
+                            </div>
+
+                            <span class="compliance-title">
+
+                                Supervisão financeira
+
+                            </span>
+
+                        </div>
+
+
+                        <span class="compliance-text">
+
+                            Sujeição ao enquadramento regulatório
+                            aplicável da FSRA.
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="compliance-item">
+
+                        <div class="compliance-top">
+
+                            <div class="compliance-icon">
+
+                                <svg viewBox="0 0 24 24">
+
+                                    <path
+                                        d="M5 12L10 17L19 7">
+                                    </path>
+
+                                </svg>
+
+                            </div>
+
+                            <span class="compliance-title">
+
+                                Governança
+
+                            </span>
+
+                        </div>
+
+
+                        <span class="compliance-text">
+
+                            Requisitos regulatórios relacionados
+                            à governança, sistemas e controles.
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="compliance-item">
+
+                        <div class="compliance-top">
+
+                            <div class="compliance-icon">
+
+                                <svg viewBox="0 0 24 24">
+
+                                    <path
+                                        d="M5 12L10 17L19 7">
+                                    </path>
+
+                                </svg>
+
+                            </div>
+
+                            <span class="compliance-title">
+
+                                CRS
+
+                            </span>
+
+                        </div>
+
+
+                        <span class="compliance-text">
+
+                            Obrigações relacionadas ao
+                            Common Reporting Standard.
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="compliance-item">
+
+                        <div class="compliance-top">
+
+                            <div class="compliance-icon">
+
+                                <svg viewBox="0 0 24 24">
+
+                                    <path
+                                        d="M5 12L10 17L19 7">
+                                    </path>
+
+                                </svg>
+
+                            </div>
+
+                            <span class="compliance-title">
+
+                                FATCA
+
+                            </span>
+
+                        </div>
+
+
+                        <span class="compliance-text">
+
+                            Obrigações relacionadas ao
+                            Foreign Account Tax Compliance Act.
+
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ====================================================
+             06 — HISTÓRICO REGULATÓRIO
+        ===================================================== -->
+
+        <section class="legal-section">
+
+            <div class="legal-card">
+
+
+                <div class="section-heading">
+
+                    <div class="section-heading-icon">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <circle
+                                cx="12"
+                                cy="12"
+                                r="9">
+                            </circle>
+
+                            <path
+                                d="M12 7V12L15 14">
+                            </path>
+
+                        </svg>
+
+                    </div>
+
+
+                    <div class="section-heading-text">
+
+                        <h2 class="section-heading-title">
+
+                            Histórico regulatório
+
+                        </h2>
+
+                        <span class="section-heading-subtitle">
+
+                            Registros públicos de ações regulatórias
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="timeline">
+
+
+                    <!-- 2022 -->
+
+                    <div class="timeline-item">
+
+                        <span class="timeline-dot"></span>
+
+
+                        <span class="timeline-date">
+
+                            19 JULHO 2022
+
+                        </span>
+
+
+                        <span class="timeline-title">
+
+                            Common Reporting Standard
+
+                        </span>
+
+
+                        <span class="timeline-text">
+
+                            O registro público da FSRA apresenta
+                            uma ação regulatória relacionada ao
+                            cumprimento das Common Reporting
+                            Standard Regulations.
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- 2024 CRS -->
+
+                    <div class="timeline-item">
+
+                        <span class="timeline-dot"></span>
+
+
+                        <span class="timeline-date">
+
+                            18 JANEIRO 2024
+
+                        </span>
+
+
+                        <span class="timeline-title">
+
+                            Decisão relacionada ao CRS
+
+                        </span>
+
+
+                        <span class="timeline-text">
+
+                            A FSRA registrou uma decisão relacionada
+                            a requisitos das Common Reporting
+                            Standard Regulations 2017.
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- 2024 SECURITIES -->
+
+                    <div class="timeline-item">
+
+                        <span class="timeline-dot"></span>
+
+
+                        <span class="timeline-date">
+
+                            15 MAIO 2024
+
+                        </span>
+
+
+                        <span class="timeline-title">
+
+                            Final Notice — Offer of Securities
+
+                        </span>
+
+
+                        <span class="timeline-text">
+
+                            A FSRA determinou uma penalidade financeira
+                            de US$ 122.500 e exigiu uma revisão da
+                            governança, sistemas e controles da Sarwa.
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- 2025 -->
+
+                    <div class="timeline-item">
+
+                        <span class="timeline-dot"></span>
+
+
+                        <span class="timeline-date">
+
+                            13 MAIO 2025
+
+                        </span>
+
+
+                        <span class="timeline-title">
+
+                            CRS e FATCA
+
+                        </span>
+
+
+                        <span class="timeline-text">
+
+                            O registro público apresenta uma ação
+                            regulatória relacionada às exigências
+                            das regulamentações CRS e FATCA.
+
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ====================================================
+             07 — BASE LEGAL DA AUTORIZAÇÃO
+        ===================================================== -->
+
+        <section class="legal-section">
+
+            <div class="legal-card">
+
+
+                <div class="section-heading">
+
+                    <div class="section-heading-icon">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <path
+                                d="M6 3H14L19 8V21H6Z">
+                            </path>
+
+                            <path
+                                d="M14 3V8H19">
+                            </path>
+
+                            <path
+                                d="M9 12H16">
+                            </path>
+
+                            <path
+                                d="M9 16H14">
+                            </path>
+
+                        </svg>
+
+                    </div>
+
+
+                    <div class="section-heading-text">
+
+                        <h2 class="section-heading-title">
+
+                            Base de identificação regulatória
+
+                        </h2>
+
+                        <span class="section-heading-subtitle">
+
+                            Elementos que identificam a autorização
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="legal-list">
+
+
+                    <div class="legal-list-item">
+
+                        <div class="legal-number">
+                            01
+                        </div>
+
+                        <div class="legal-list-content">
+
+                            <span class="legal-list-title">
+
+                                Entidade
+
+                            </span>
+
+                            <span class="legal-list-text">
+
+                                Sarwa Digital Wealth (Capital) Limited.
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="legal-list-item">
+
+                        <div class="legal-number">
+                            02
+                        </div>
+
+                        <div class="legal-list-content">
+
+                            <span class="legal-list-title">
+
+                                Financial Services Permission
+
+                            </span>
+
+                            <span class="legal-list-text">
+
+                                FSP 190037.
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="legal-list-item">
+
+                        <div class="legal-number">
+                            03
+                        </div>
+
+                        <div class="legal-list-content">
+
+                            <span class="legal-list-title">
+
+                                Autoridade
+
+                            </span>
+
+                            <span class="legal-list-text">
+
+                                Financial Services Regulatory
+                                Authority — FSRA.
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="legal-list-item">
+
+                        <div class="legal-number">
+                            04
+                        </div>
+
+                        <div class="legal-list-content">
+
+                            <span class="legal-list-title">
+
+                                Mercado regulado
+
+                            </span>
+
+                            <span class="legal-list-text">
+
+                                Abu Dhabi Global Market — ADGM.
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="legal-list-item">
+
+                        <div class="legal-number">
+                            05
+                        </div>
+
+                        <div class="legal-list-content">
+
+                            <span class="legal-list-title">
+
+                                Estado apresentado no registro
+
+                            </span>
+
+                            <span class="legal-list-text">
+
+                                Active.
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ====================================================
+             08 — RESUMO JURÍDICO
+        ===================================================== -->
+
+        <section class="legal-section">
+
+            <div class="legal-card">
+
+
+                <div class="legal-summary">
+
+
+                    <div class="summary-icon">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <path
+                                d="M12 3L20 7V12C20 17 16.8 20 12 21C7.2 20 4 17 4 12V7L12 3Z">
+                            </path>
+
+                            <path
+                                d="M8 12L11 15L16 9">
+                            </path>
+
+                        </svg>
+
+                    </div>
+
+
+                    <h2 class="summary-title">
+
+                        Resumo da situação regulatória
+
+                    </h2>
+
+
+                    <p class="summary-text">
+
+                        A Sarwa Digital Wealth (Capital) Limited
+                        está identificada no registro público da
+                        FSRA/ADGM pelo FSP 190037, com estado
+                        apresentado como Active.
+
+                        <br><br>
+
+                        O registro identifica a entidade como uma
+                        Financial Firm e apresenta atividades
+                        reguladas relacionadas à gestão de ativos,
+                        aconselhamento sobre investimentos ou crédito
+                        e organização de operações em investimentos.
+
+                        <br><br>
+
+                        A situação regulatória deve ser compreendida
+                        de acordo com as atividades, condições e
+                        requisitos aplicáveis à autorização concedida.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ========================================================
+         RODAPÉ
+    ========================================================= -->
+
+    <footer class="legal-footer">
+
+        <strong>
+            SARWA — LEGALIDADE E REGULAMENTAÇÃO
+        </strong>
+
+        Informações institucionais sobre identificação
+        jurídica, autorização regulatória, atividades
+        reguladas e histórico público de fiscalização.
+
+    </footer>
+
+
+</div>
+
+{% endblock %}
